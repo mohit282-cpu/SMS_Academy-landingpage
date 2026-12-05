@@ -5,7 +5,13 @@ use App\Http\Controllers\LandingController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing.home');
-Route::post('/demo-request', [LandingController::class, 'storeDemoRequest'])->name('landing.demo');
+Route::get('/features', [LandingController::class, 'features'])->name('landing.features');
+Route::get('/pricing', [LandingController::class, 'pricing'])->name('landing.pricing');
+Route::get('/testimonials', [LandingController::class, 'testimonials'])->name('landing.testimonials');
+Route::get('/faq', [LandingController::class, 'faq'])->name('landing.faq');
+Route::get('/nepal', [LandingController::class, 'nepal'])->name('landing.nepal');
+Route::get('/demo', [LandingController::class, 'demo'])->name('landing.demo');
+Route::post('/demo-request', [LandingController::class, 'storeDemoRequest'])->name('landing.demo.store');
 Route::post('/newsletter', [LandingController::class, 'subscribeNewsletter'])->name('landing.newsletter');
 
 Route::get('/health', [LandingController::class, 'health'])->name('landing.health');

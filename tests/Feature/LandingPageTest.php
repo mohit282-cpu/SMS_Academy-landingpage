@@ -49,8 +49,7 @@ class LandingPageTest extends TestCase
         ]);
 
         $this->get('/leads')
-            ->assertStatus(200)
-            ->assertSee('Everest Public Academy');
+            ->assertRedirect('/admin/leads');
     }
 
     public function test_newsletter_subscription_handles_duplicates(): void

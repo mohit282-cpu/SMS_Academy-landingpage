@@ -23,18 +23,75 @@ class LandingController extends Controller
             ->orderBy('sort_order')
             ->get();
 
+        $featured = $modules->take(3);
+        $plans = PricingPlan::query()->orderBy('sort_order')->get();
+        $testimonials = Testimonial::query()->orderBy('sort_order')->get();
+        $faqs = Faq::query()->orderBy('sort_order')->get();
+        $rbacMatrix = $this->rbacMatrixData();
+        $provinces = [
+            'Koshi Province',
+            'Madhesh Province',
+            'Bagmati Province',
+            'Gandaki Province',
+            'Lumbini Province',
+            'Karnali Province',
+            'Sudurpashchim Province',
+        ];
+        $demoCount = DemoRequest::count();
+
+        return view('landing.home', compact(
+            'featured',
+            'modules',
+            'plans',
+            'testimonials',
+            'faqs',
+            'rbacMatrix',
+            'provinces',
+            'demoCount'
+        ));
+    }
+
+    public function features(): View
+    {
+        $modules = FeatureModule::query()
+            ->where('is_featured', true)
+            ->orderBy('sort_order')
+            ->get();
+
+        $categories = $modules->pluck('category')->unique();
+
+        return view('landing.features', compact('modules', 'categories'));
+    }
+
+    public function pricing(): View
+    {
         $plans = PricingPlan::query()
             ->orderBy('sort_order')
             ->get();
 
+        return view('landing.pricing', compact('plans'));
+    }
+
+    public function testimonials(): View
+    {
         $testimonials = Testimonial::query()
             ->orderBy('sort_order')
             ->get();
 
+        return view('landing.testimonials', compact('testimonials'));
+    }
+
+    public function faq(): View
+    {
         $faqs = Faq::query()
             ->orderBy('sort_order')
             ->get();
 
+        return view('landing.faq', compact('faqs'));
+    }
+
+    public function nepal(): View
+    {
         $rbacMatrix = $this->rbacMatrixData();
 
         $provinces = [
@@ -47,17 +104,24 @@ class LandingController extends Controller
             'Sudurpashchim Province',
         ];
 
-        $demoCount = DemoRequest::count();
+        return view('landing.nepal', compact('rbacMatrix', 'provinces'));
+    }
 
-        return view('landing.index', compact(
-            'modules',
-            'plans',
-            'testimonials',
-            'faqs',
-            'rbacMatrix',
-            'provinces',
-            'demoCount'
-        ));
+    public function demo(): View
+    {
+        $provinces = [
+            'Koshi Province',
+            'Madhesh Province',
+            'Bagmati Province',
+            'Gandaki Province',
+            'Lumbini Province',
+            'Karnali Province',
+            'Sudurpashchim Province',
+        ];
+
+        $plans = PricingPlan::query()->orderBy('sort_order')->get();
+
+        return view('landing.demo', compact('provinces', 'plans'));
     }
 
     public function storeDemoRequest(Request $request): JsonResponse|RedirectResponse
@@ -87,7 +151,7 @@ class LandingController extends Controller
         }
 
         return redirect()
-            ->to(route('landing.home') . '#demo')
+            ->to(route('landing.demo'))
             ->with('demo_success', 'Demo request #' . str_pad((string) $demo->id, 5, '0', STR_PAD_LEFT) . ' saved to MySQL. We will contact you shortly.');
     }
 
