@@ -124,6 +124,10 @@
         <div style="margin-top: 32px; display:flex; gap: 12px; flex-wrap: wrap;">
             <a href="{{ route('admin.leads') }}" class="btn btn-primary">Manage All Inquiries</a>
             <a href="{{ route('admin.subscribers') }}" class="btn btn-secondary">Manage Subscribers</a>
+            <a href="{{ route('admin.content.features.index') }}" class="btn btn-secondary">Feature Modules</a>
+            <a href="{{ route('admin.content.pricing.index') }}" class="btn btn-secondary">Pricing Plans</a>
+            <a href="{{ route('admin.content.testimonials.index') }}" class="btn btn-secondary">Testimonials</a>
+            <a href="{{ route('admin.content.faqs.index') }}" class="btn btn-secondary">FAQs</a>
         </div>
     </div>
 </main>
