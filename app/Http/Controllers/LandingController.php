@@ -161,6 +161,11 @@ class LandingController extends Controller
         ], $dbOk ? 200 : 503);
     }
 
+    public function digitalNepal(): View
+    {
+        return view('digital-nepal.demo');
+    }
+
     private function rbacMatrixData(): array
     {
         return [

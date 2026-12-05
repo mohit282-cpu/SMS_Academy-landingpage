@@ -35,6 +35,11 @@
             <a href="{{ route('landing.leads') }}" class="btn btn-ghost">
                 Inquiries ({{ $demoCount }})
             </a>
+            @auth
+                <a href="{{ route('admin.dashboard') }}" class="btn btn-secondary">Admin Console</a>
+            @else
+                <a href="{{ route('admin.login') }}" class="btn btn-secondary btn-sm">Admin Login</a>
+            @endauth
             <a href="#demo" class="btn btn-warm">Book a Friendly Demo</a>
         </div>
     </div>
@@ -484,6 +489,11 @@
         <div class="footer-bottom">
             <span>&copy; {{ date('Y') }} SMS Academy. MIT Licensed Core.</span>
             <span>
+                @auth
+                    <a href="{{ route('admin.dashboard') }}">Admin Console</a> &bull;
+                @else
+                    <a href="{{ route('admin.login') }}">Admin Login</a> &bull;
+                @endauth
                 <a href="{{ route('landing.leads') }}">Inquiries Console</a> &bull;
                 <a href="{{ route('landing.health') }}">System Health JSON</a> &bull;
                 <a href="https://github.com/mohit282-cpu/SMS_Laravel.git" target="_blank" rel="noopener">GitHub Repository</a>

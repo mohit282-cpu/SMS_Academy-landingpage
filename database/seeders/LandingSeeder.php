@@ -6,7 +6,9 @@ use App\Models\Faq;
 use App\Models\FeatureModule;
 use App\Models\PricingPlan;
 use App\Models\Testimonial;
+use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class LandingSeeder extends Seeder
 {
@@ -16,6 +18,7 @@ class LandingSeeder extends Seeder
         $this->seedPricing();
         $this->seedTestimonials();
         $this->seedFaqs();
+        $this->seedAdminUser();
     }
 
     private function seedFeatures(): void
@@ -272,5 +275,16 @@ class LandingSeeder extends Seeder
         foreach ($faqs as $faq) {
             Faq::updateOrCreate(['question' => $faq['question']], $faq);
         }
+    }
+
+    private function seedAdminUser(): void
+    {
+        User::updateOrCreate(
+            ['email' => 'admin@smsacademy.edu.np'],
+            [
+                'name' => 'Super Admin',
+                'password' => Hash::make('admin123'),
+            ]
+        );
     }
 }

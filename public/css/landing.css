@@ -205,6 +205,12 @@ a {
   color: var(--ink-900);
 }
 
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+}
+
 .btn-lg {
   min-height: 50px;
   padding: 13px 26px;
