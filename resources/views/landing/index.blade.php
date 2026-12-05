@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>SMS Academy — Enterprise School Management Software (PHP, Laravel & MySQL)</title>
-    <meta name="description" content="Enterprise-grade School Management Software engineered with PHP, Laravel, and MySQL 8.0 InnoDB. Dual Bikram Sambat (BS/AD) calendar, 7-role RBAC, idempotent fee ledger, and offline PWA.">
+    <title>SMS Academy — Human-Centered School Management Software (PHP, Laravel &amp; MySQL)</title>
+    <meta name="description" content="School management software built for real principals, teachers, accountants, and parents. Powered by PHP, Laravel, and MySQL with Dual BS/AD calendar and offline PWA.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/landing.css') }}">
 </head>
 <body>
@@ -16,26 +16,26 @@
 <header class="navbar">
     <div class="container navbar-inner">
         <a href="{{ route('landing.home') }}" class="brand">
-            <span class="brand-mark">SMS</span>
+            <span class="brand-mark">S</span>
             <span>
                 SMS Academy
-                <span class="brand-sub">PHP • Laravel • MySQL</span>
+                <span class="brand-sub">Human-Centered School OS</span>
             </span>
         </a>
 
         <nav class="nav-links" aria-label="Primary Navigation">
-            <a href="#features">Modules</a>
-            <a href="#rbac">Role Matrix</a>
-            <a href="#architecture">Architecture</a>
-            <a href="#pricing">Deployment</a>
+            <a href="#features">Daily Workflows</a>
+            <a href="#rbac">People &amp; Roles</a>
+            <a href="#architecture">Nepal Ready</a>
+            <a href="#pricing">Plans</a>
             <a href="#faq">FAQ</a>
         </nav>
 
         <div class="nav-actions">
             <a href="{{ route('landing.leads') }}" class="btn btn-ghost">
-                Leads ({{ $demoCount }})
+                Inquiries ({{ $demoCount }})
             </a>
-            <a href="#demo" class="btn btn-primary">Book Live Demo</a>
+            <a href="#demo" class="btn btn-warm">Book a Friendly Demo</a>
         </div>
     </div>
 </header>
@@ -47,75 +47,73 @@
             <div>
                 <div class="eyebrow">
                     <span class="eyebrow-dot"></span>
-                    Laravel MVC • PHP 8.2+ Strict • MySQL 8.0 InnoDB
+                    PHP • Laravel MVC • MySQL 8.0 InnoDB • PWA Ready
                 </div>
-                <h1>Smart School Management. <span>Engineered for Reliability.</span></h1>
+                <h1>School software that feels like a <em>helping hand</em>, not another chore.</h1>
                 <p class="hero-lead">
-                    <strong>SMS Academy</strong> unifies admissions, dual Bikram Sambat (BS/AD) attendance, CDC grading &amp; marksheets, idempotent fee billing, library circulation, and offline PWA notifications in one modular PHP &amp; MySQL platform.
+                    <strong>SMS Academy</strong> brings calm to every school morning—connecting principals, teachers, accountants, and parents around dual Bikram Sambat (BS/AD) calendars, error-free fee counters, and instant PWA updates.
                 </p>
 
                 <div class="hero-ctas">
-                    <a href="#demo" class="btn btn-primary btn-lg">Request Institutional Demo</a>
+                    <a href="#demo" class="btn btn-primary btn-lg">Schedule a Guided Demo</a>
                     <a href="https://github.com/mohit282-cpu/SMS_Laravel.git" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
-                        View Source on GitHub ↗
+                        Explore on GitHub ↗
                     </a>
                 </div>
 
-                <div class="hero-stats">
+                <div class="hero-trust">
                     <div>
                         <div class="stat-value">7 Roles</div>
-                        <div class="stat-label">Isolated RBAC gates</div>
+                        <div class="stat-label">Tailored for every person on campus</div>
                     </div>
                     <div>
                         <div class="stat-value">753 Palikas</div>
-                        <div class="stat-label">7 Provinces • 77 Districts</div>
+                        <div class="stat-label">Built natively for Nepal schools</div>
                     </div>
                     <div>
-                        <div class="stat-value">ACID Lock</div>
-                        <div class="stat-label">Zero double-billing ledger</div>
+                        <div class="stat-value">Zero Errors</div>
+                        <div class="stat-label">MySQL-locked fee &amp; receipt ledger</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Interactive Role Console Preview -->
-            <div class="preview-shell" aria-label="Interactive SMS Academy Role Console Preview">
-                <div class="preview-topbar">
-                    <div class="window-dots">
-                        <span></span><span></span><span></span>
-                    </div>
-                    <span class="preview-date-chip">Session 2083/84 BS • MySQL InnoDB</span>
+            <!-- Interactive Humanized Day-in-the-Life Card -->
+            <div class="human-card" aria-label="Interactive Daily Moments Preview">
+                <div class="human-card-top">
+                    <span class="human-greeting" id="role-greeting">Good morning, Principal</span>
+                    <span class="date-pill">2083/84 BS • Live Sync</span>
                 </div>
 
-                <div class="preview-tabs" role="tablist">
-                    <button type="button" class="preview-tab active" data-role="super_admin">Super Admin</button>
+                <div class="role-pills" role="tablist">
+                    <button type="button" class="preview-tab active" data-role="super_admin">Principal</button>
                     <button type="button" class="preview-tab" data-role="accountant">Accountant</button>
                     <button type="button" class="preview-tab" data-role="teacher">Teacher</button>
-                    <button type="button" class="preview-tab" data-role="parent">Parent Portal</button>
+                    <button type="button" class="preview-tab" data-role="parent">Parent</button>
                 </div>
 
-                <div class="preview-body" id="role-preview-body">
+                <div class="human-story-box" id="role-preview-body">
                     <div class="preview-kpis">
                         <div class="kpi-box">
-                            <div class="kpi-title" id="kpi-1-label">Active Students</div>
-                            <div class="kpi-num" id="kpi-1-val">1,482</div>
+                            <div class="kpi-title" id="kpi-1-label">Students Checked In</div>
+                            <div class="kpi-num" id="kpi-1-val">1,482 today</div>
                         </div>
                         <div class="kpi-box">
-                            <div class="kpi-title" id="kpi-2-label">Security &amp; Audit</div>
-                            <div class="kpi-num" id="kpi-2-val">0 Alerts</div>
+                            <div class="kpi-title" id="kpi-2-label">Campus Peace of Mind</div>
+                            <div class="kpi-num" id="kpi-2-val">0 Escalations</div>
                         </div>
                     </div>
                     <div class="preview-list" id="preview-rows">
                         <div class="preview-row">
-                            <span>php artisan sms:install</span>
-                            <span class="preview-badge">Clean Handover</span>
+                            <span>Clean school setup with zero leftover test data</span>
+                            <span class="preview-badge">Ready</span>
                         </div>
                         <div class="preview-row">
-                            <span>NoStorePrivateResponses Middleware</span>
-                            <span class="preview-badge">Active</span>
+                            <span>Private records protected from shared-PC caching</span>
+                            <span class="preview-badge">Protected</span>
                         </div>
                         <div class="preview-row">
-                            <span>VAPID PushEndpointValidator (Anti-SSRF)</span>
-                            <span class="preview-badge">Verified</span>
+                            <span>Instant parent alerts via offline-ready PWA</span>
+                            <span class="preview-badge">Delivered</span>
                         </div>
                     </div>
                 </div>
@@ -123,15 +121,15 @@
         </div>
     </section>
 
-    <!-- TECH STACK STRIP -->
-    <section class="stack-bar" aria-label="Technology Stack">
+    <!-- STACK & EMPATHY STRIP -->
+    <section class="stack-bar" aria-label="Technology Foundation">
         <div class="container stack-items">
-            <div class="stack-pill"><strong>PHP 8.2+</strong> Strict Typing</div>
-            <div class="stack-pill"><strong>Laravel</strong> MVC Architecture</div>
-            <div class="stack-pill"><strong>MySQL 8.0</strong> InnoDB Row Locks</div>
+            <div class="stack-pill"><strong>PHP 8.2+</strong> Clean &amp; Reliable</div>
+            <div class="stack-pill"><strong>Laravel</strong> Modular MVC</div>
+            <div class="stack-pill"><strong>MySQL 8.0</strong> Safe Transactions</div>
+            <div class="stack-pill"><strong>Dual BS / AD</strong> Calendar Sync</div>
             <div class="stack-pill"><strong>DomPDF</strong> Dual-Dated Receipts</div>
-            <div class="stack-pill"><strong>PWA + VAPID</strong> Offline &amp; Push</div>
-            <div class="stack-pill"><strong>Nepal Engine</strong> BS ↔ AD Sync</div>
+            <div class="stack-pill"><strong>PWA</strong> Works Without App Stores</div>
         </div>
     </section>
 
@@ -139,13 +137,13 @@
     <section class="section" id="features">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">15+ Integrated Modules</span>
-                <h2>Everything a Modern School Needs—Without Spreadsheet Chaos</h2>
-                <p>Loaded dynamically from MySQL, each module is purpose-built around real academic, financial, and compliance workflows.</p>
+                <span class="section-tag">Thoughtful Workflows</span>
+                <h2>Designed around <em>real school days</em>, not spreadsheet workarounds</h2>
+                <p>Every module below is stored in MySQL and crafted to remove repetitive paperwork for your staff and families.</p>
             </div>
 
             <div class="filter-bar" role="group" aria-label="Filter feature modules">
-                <button type="button" class="filter-btn active" data-filter="All">All Modules</button>
+                <button type="button" class="filter-btn active" data-filter="All">All Workflows</button>
                 @foreach ($modules->pluck('category')->unique() as $category)
                     <button type="button" class="filter-btn" data-filter="{{ $category }}">{{ $category }}</button>
                 @endforeach
@@ -183,13 +181,13 @@
         </div>
     </section>
 
-    <!-- RBAC MATRIX & NEPAL / CLI ARCHITECTURE -->
-    <section class="section section-white" id="rbac">
+    <!-- RBAC MATRIX & NEPAL LOCALIZATION -->
+    <section class="section section-surface" id="rbac">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Role-Based Access Control</span>
-                <h2>Strict Multi-Role Boundary Isolation Across 7 User Roles</h2>
-                <p>Teachers only see assigned sections, parents only access linked children, and accountants operate inside locked MySQL transactions.</p>
+                <span class="section-tag">Respectful Boundaries</span>
+                <h2>Everyone sees <em>exactly</em> what they need—nothing overwhelming</h2>
+                <p>Teachers focus on their own classrooms, parents see their own children, and accountants work in calm, lock-protected ledgers.</p>
             </div>
 
             <div class="rbac-wrap">
@@ -197,7 +195,7 @@
                     <table class="rbac-table">
                         <thead>
                             <tr>
-                                <th>Feature Module</th>
+                                <th>School Workflow</th>
                                 @foreach ($rbacMatrix['roles'] as $role)
                                     <th title="{{ $role['scope'] }}">{{ $role['label'] }}</th>
                                 @endforeach
@@ -211,11 +209,11 @@
                                         @php $perm = $row[$role['key']] ?? 'none'; @endphp
                                         <td>
                                             @if ($perm === 'full')
-                                                <span class="perm-pill perm-full">Full</span>
+                                                <span class="perm-pill perm-full">Full Access</span>
                                             @elseif ($perm === 'read')
-                                                <span class="perm-pill perm-read">Read</span>
+                                                <span class="perm-pill perm-read">View Only</span>
                                             @else
-                                                <span class="perm-pill perm-none">—</span>
+                                                <span class="perm-pill perm-none">Private</span>
                                             @endif
                                         </td>
                                     @endforeach
@@ -228,27 +226,27 @@
 
             <div class="split-grid" id="architecture">
                 <div class="panel-card">
-                    <span class="section-tag">Nepal Localization Engine</span>
-                    <h3 style="margin: 0 0 10px;">Dual BS/AD Calendar &amp; Constitutional Cascade</h3>
-                    <p style="color: var(--slate-600); font-size: 0.92rem; margin-bottom: 16px;">
-                        Pre-seeded reference tables map every student, parent, and staff address across all <strong>7 Provinces</strong>, <strong>77 Districts</strong>, and <strong>753 Local Governments</strong> (Metropolitan, Sub-Metro, Municipality, Gaunpalika) with Ward &amp; Tole granularity.
+                    <span class="section-tag">Local Context First</span>
+                    <h3 style="font-family:var(--font-serif); font-size:1.35rem; margin:0 0 10px;">Dual BS/AD Calendar &amp; Nepal Governance</h3>
+                    <p style="color: var(--ink-700); font-size: 0.94rem; margin-bottom: 16px;">
+                        No awkward date conversions. Every admission, holiday, attendance register, and receipt speaks both <strong>Bikram Sambat (BS)</strong> and <strong>Gregorian (AD)</strong>, with all <strong>7 Provinces</strong>, <strong>77 Districts</strong>, and <strong>753 Palikas</strong> ready out of the box.
                     </p>
                     <ul class="module-list">
-                        <li>Algorithmic BS ↔ AD date conversion across admissions, exams &amp; receipts</li>
-                        <li>NPR (Rs.) ledger formatting &amp; bilingual English / Devanagari templates</li>
-                        <li>Nepal IEMIS school profile, curriculum &amp; SEE candidate JSON export</li>
+                        <li>Algorithmic BS ↔ AD datepicker &amp; FullCalendar events</li>
+                        <li>NPR (Rs.) ledger formatting &amp; bilingual English / Devanagari certificates</li>
+                        <li>Nepal IEMIS school profile &amp; SEE candidate JSON export</li>
                     </ul>
                 </div>
 
                 <div class="terminal-card">
-                    <div class="comment"># Fresh zero-demo school deployment via Artisan CLI</div>
+                    <div class="comment"># Handover a brand-new school in one calm command</div>
                     <div class="cmd">$ git clone https://github.com/mohit282-cpu/SMS_Laravel.git</div>
                     <div class="cmd">$ composer install --no-dev --optimize-autoloader</div>
                     <div class="cmd">$ php artisan sms:install --force \</div>
                     <div>&nbsp;&nbsp;--school-name="Apex Model Secondary School" \</div>
                     <div>&nbsp;&nbsp;--school-address="Birendranagar-4, Surkhet" \</div>
                     <div>&nbsp;&nbsp;--session="2083/84 BS"</div>
-                    <div class="comment" style="margin-top:10px;">✓ MySQL InnoDB verified • 753 Palikas seeded • Super Admin created</div>
+                    <div class="comment" style="margin-top:12px;">✓ MySQL InnoDB verified • 753 Palikas seeded • Super Admin ready</div>
                 </div>
             </div>
         </div>
@@ -258,9 +256,9 @@
     <section class="section">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Institutional Impact</span>
-                <h2>Trusted by Schools &amp; Academic Coordinators</h2>
-                <p>Built for real campus workflows—from morning roll call to year-end broadsheet moderation.</p>
+                <span class="section-tag">Human Stories</span>
+                <h2>Loved by principals, coordinators, and <em>busy</em> school offices</h2>
+                <p>Real feedback from teams who traded late-night spreadsheet reconciliations for calmer evenings.</p>
             </div>
 
             <div class="testimonial-grid">
@@ -268,13 +266,16 @@
                     <article class="testimonial-card">
                         <div>
                             @if($item->metric_badge)
-                                <span class="module-badge" style="margin-bottom: 14px; display: inline-block;">{{ $item->metric_badge }}</span>
+                                <span class="module-badge" style="margin-bottom: 16px; display: inline-block;">{{ $item->metric_badge }}</span>
                             @endif
                             <blockquote>“{{ $item->quote }}”</blockquote>
                         </div>
-                        <div>
-                            <strong style="display:block; font-size:0.95rem;">{{ $item->author_name }}</strong>
-                            <span style="font-size:0.82rem; color: var(--slate-600);">{{ $item->author_role }}, {{ $item->school_name }} ({{ $item->location }})</span>
+                        <div class="author-row">
+                            <div class="author-avatar">{{ collect(explode(' ', $item->author_name))->map(fn($w) => strtoupper(substr($w, 0, 1)))->take(2)->join('') }}</div>
+                            <div>
+                                <strong style="display:block; font-size:0.95rem;">{{ $item->author_name }}</strong>
+                                <span style="font-size:0.82rem; color: var(--ink-500);">{{ $item->author_role }}, {{ $item->school_name }}</span>
+                            </div>
                         </div>
                     </article>
                 @endforeach
@@ -282,17 +283,17 @@
         </div>
     </section>
 
-    <!-- PRICING / DEPLOYMENT -->
-    <section class="section section-white" id="pricing">
+    <!-- PRICING -->
+    <section class="section section-surface" id="pricing">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Flexible Deployment</span>
-                <h2>Self-Host for Free or Choose Managed Cloud Hosting</h2>
-                <p>Start with the MIT-licensed PHP/Laravel codebase or let our team handle NVMe hosting, SSL, daily MySQL backups, and onboarding.</p>
+                <span class="section-tag">Transparent Deployment</span>
+                <h2>Start free on your own server, or let us <em>care</em> for hosting</h2>
+                <p>Use the MIT-licensed PHP/Laravel core freely, or choose managed cloud hosting with daily MySQL backups and onboarding.</p>
             </div>
 
             <div class="pricing-toggle" role="group" aria-label="Billing period">
-                <button type="button" class="toggle-opt active" data-billing="annual">Annual Billing (Save 20%)</button>
+                <button type="button" class="toggle-opt active" data-billing="annual">Annual (Save 20%)</button>
                 <button type="button" class="toggle-opt" data-billing="monthly">Monthly</button>
             </div>
 
@@ -300,23 +301,23 @@
                 @foreach ($plans as $plan)
                     <article class="price-card {{ $plan->is_popular ? 'popular' : '' }}">
                         @if ($plan->is_popular)
-                            <span class="popular-tag">Most Popular</span>
+                            <span class="popular-tag">Most Chosen</span>
                         @endif
-                        <h3 style="margin: 0 0 6px;">{{ $plan->name }}</h3>
-                        <p style="margin: 0; font-size: 0.88rem; color: var(--slate-600);">{{ $plan->tagline }}</p>
+                        <h3 style="font-family:var(--font-serif); font-size:1.3rem; margin: 0 0 6px;">{{ $plan->name }}</h3>
+                        <p style="margin: 0; font-size: 0.9rem; color: var(--ink-700);">{{ $plan->tagline }}</p>
 
                         <div class="price-amount"
                              data-annual="{{ $plan->annual_npr }}"
                              data-monthly="{{ $plan->monthly_npr }}">
                             @if ($plan->annual_npr === 0)
-                                Free <span style="font-size:0.9rem; font-weight:500; color:var(--slate-600);">MIT</span>
+                                Free <span style="font-size:0.9rem; font-weight:500; color:var(--ink-500);">MIT</span>
                             @else
-                                NPR {{ number_format($plan->annual_npr) }}<span style="font-size:0.85rem; font-weight:500; color:var(--slate-600);">/mo</span>
+                                NPR {{ number_format($plan->annual_npr) }}<span style="font-size:0.85rem; font-weight:500; color:var(--ink-500);">/mo</span>
                             @endif
                         </div>
                         <div class="price-note">{{ $plan->student_limit }} • {{ $plan->billing_note }}</div>
 
-                        <ul class="module-list" style="margin-bottom: 22px;">
+                        <ul class="module-list" style="margin-bottom: 24px;">
                             @foreach ($plan->features as $feat)
                                 <li>{{ $feat }}</li>
                             @endforeach
@@ -327,7 +328,7 @@
                                 {{ $plan->cta_label }}
                             </a>
                         @else
-                            <a href="#demo" class="btn {{ $plan->is_popular ? 'btn-primary' : 'btn-secondary' }} select-plan-btn" data-plan="{{ $plan->name }}" style="margin-top:auto;">
+                            <a href="#demo" class="btn {{ $plan->is_popular ? 'btn-warm' : 'btn-primary' }} select-plan-btn" data-plan="{{ $plan->name }}" style="margin-top:auto;">
                                 {{ $plan->cta_label }}
                             </a>
                         @endif
@@ -341,8 +342,8 @@
     <section class="section" id="faq">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Technical &amp; Operational FAQ</span>
-                <h2>Frequently Asked Questions</h2>
+                <span class="section-tag">Clear Answers</span>
+                <h2>Questions schools usually ask <em>before</em> switching</h2>
             </div>
 
             <div class="faq-list">
@@ -363,32 +364,30 @@
     <section class="demo-section" id="demo">
         <div class="container demo-grid">
             <div>
-                <span class="section-tag" style="color: var(--mist-300);">Live MySQL Lead Capture</span>
-                <h2 style="font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 0 0 14px; letter-spacing: -0.025em;">
-                    Schedule a Guided Walkthrough for Your Institution
+                <span class="section-tag" style="color: #FDBA74;">Let’s Talk</span>
+                <h2 style="font-family:var(--font-serif); font-size: clamp(1.9rem, 3.2vw, 2.6rem); margin: 0 0 16px; line-height:1.15;">
+                    See how SMS Academy fits your school’s rhythm
                 </h2>
-                <p style="color: var(--mist-300); margin-bottom: 24px;">
-                    Every inquiry is validated by Laravel and persisted directly to our MySQL database. We will prepare a sandbox with your province, Palika, and academic session configured.
+                <p style="color: #D6D3D1; margin-bottom: 26px; font-size:1.02rem;">
+                    Share your school details and we’ll save your inquiry directly to MySQL and prepare a personalized walkthrough with your province, Palika, and academic session.
                 </p>
-                <ul class="module-list" style="border-top-color: rgba(179,207,229,0.2); color: var(--paper-50);">
-                    <li>Zero-demo clean installation via <code>php artisan sms:install</code></li>
-                    <li>Guided walkthrough of BS/AD attendance, CDC grading &amp; fee ledger</li>
-                    <li>Migration assessment for Excel or legacy school databases</li>
+                <ul class="module-list" style="border-top-color: rgba(255,255,255,0.14); color: var(--bg-cream);">
+                    <li>Zero-demo clean setup via <code>php artisan sms:install</code></li>
+                    <li>Live walkthrough of BS/AD attendance, CDC grading &amp; fee receipts</li>
+                    <li>Friendly migration check for your existing Excel sheets</li>
                 </ul>
             </div>
 
             <div class="demo-form-card">
-                <h3 style="margin: 0 0 6px;">Request a Demo or Deployment</h3>
-                <p style="margin: 0 0 18px; font-size: 0.86rem; color: var(--slate-600);">Fill in your school details below.</p>
+                <h3 style="font-family:var(--font-serif); font-size:1.45rem; margin: 0 0 6px;">Request a Guided Demo</h3>
+                <p style="margin: 0 0 20px; font-size: 0.88rem; color: var(--ink-500);">No pressure—just a clear 20-minute walkthrough.</p>
 
                 @if (session('demo_success'))
                     <div class="alert alert-success">{{ session('demo_success') }}</div>
                 @endif
 
                 @if ($errors->any())
-                    <div class="alert alert-error">
-                        {{ $errors->first() }}
-                    </div>
+                    <div class="alert alert-error">{{ $errors->first() }}</div>
                 @endif
 
                 <div id="demo-ajax-feedback" class="alert" style="display:none;"></div>
@@ -397,11 +396,11 @@
                     @csrf
                     <div class="form-grid">
                         <div class="form-group">
-                            <label for="full_name">Full Name *</label>
+                            <label for="full_name">Your Name *</label>
                             <input type="text" id="full_name" name="full_name" class="form-control" required value="{{ old('full_name') }}" placeholder="e.g. Ramesh Adhikari">
                         </div>
                         <div class="form-group">
-                            <label for="email">Official Email *</label>
+                            <label for="email">School Email *</label>
                             <input type="email" id="email" name="email" class="form-control" required value="{{ old('email') }}" placeholder="principal@school.edu.np">
                         </div>
                         <div class="form-group">
@@ -440,11 +439,11 @@
                             </select>
                         </div>
                         <div class="form-group full">
-                            <label for="message">Requirements / Notes</label>
-                            <textarea id="message" name="message" rows="3" class="form-control" placeholder="Tell us about your current billing, exam grading, or data migration needs...">{{ old('message') }}</textarea>
+                            <label for="message">Anything specific you’d like to see?</label>
+                            <textarea id="message" name="message" rows="3" class="form-control" placeholder="e.g. Dual BS/AD marksheets, fee receipts, or library fines...">{{ old('message') }}</textarea>
                         </div>
                         <div class="form-group full">
-                            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Submit Demo Request</button>
+                            <button type="submit" class="btn btn-warm btn-lg" style="width:100%;">Send Demo Request</button>
                         </div>
                     </div>
                 </form>
@@ -457,18 +456,18 @@
     <div class="container">
         <div class="footer-grid">
             <div>
-                <div class="brand" style="color: var(--white); margin-bottom: 8px;">
-                    <span class="brand-mark">SMS</span>
+                <div class="brand" style="color: var(--bg-cream); margin-bottom: 8px;">
+                    <span class="brand-mark">S</span>
                     <span>SMS Academy</span>
                 </div>
                 <p style="margin: 0; font-size: 0.9rem;">
-                    Enterprise School Management Software powered by PHP, Laravel, and MySQL 8.0 InnoDB.
+                    Human-centered School Management Software built with PHP, Laravel, and MySQL 8.0.
                 </p>
             </div>
 
             <div>
-                <div style="font-size: 0.86rem; font-weight: 600; color: var(--white); margin-bottom: 8px;">
-                    Subscribe to Release &amp; Security Updates
+                <div style="font-size: 0.88rem; font-weight: 600; color: var(--bg-cream); margin-bottom: 10px;">
+                    Get thoughtful release notes &amp; security updates
                 </div>
                 @if (session('newsletter_success'))
                     <div class="alert alert-success">{{ session('newsletter_success') }}</div>
@@ -477,7 +476,7 @@
                 <form id="newsletter-form" action="{{ route('landing.newsletter') }}" method="POST" class="newsletter-form">
                     @csrf
                     <input type="email" name="email" required placeholder="admin@yourschool.edu.np" aria-label="Email address">
-                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                    <button type="submit" class="btn btn-warm">Subscribe</button>
                 </form>
             </div>
         </div>
@@ -485,7 +484,7 @@
         <div class="footer-bottom">
             <span>&copy; {{ date('Y') }} SMS Academy. MIT Licensed Core.</span>
             <span>
-                <a href="{{ route('landing.leads') }}">Leads Dashboard</a> &bull;
+                <a href="{{ route('landing.leads') }}">Inquiries Console</a> &bull;
                 <a href="{{ route('landing.health') }}">System Health JSON</a> &bull;
                 <a href="https://github.com/mohit282-cpu/SMS_Laravel.git" target="_blank" rel="noopener">GitHub Repository</a>
             </span>
@@ -495,42 +494,45 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Hero Role Preview Tabs
     const roleData = {
         super_admin: {
-            k1l: 'Active Students', k1v: '1,482',
-            k2l: 'Security & Audit', k2v: '0 Alerts',
+            greeting: 'Good morning, Principal',
+            k1l: 'Students Checked In', k1v: '1,482 today',
+            k2l: 'Campus Peace of Mind', k2v: '0 Escalations',
             rows: [
-                ['php artisan sms:install', 'Clean Handover'],
-                ['NoStorePrivateResponses Middleware', 'Active'],
-                ['VAPID PushEndpointValidator (Anti-SSRF)', 'Verified']
+                ['Clean school setup with zero leftover test data', 'Ready'],
+                ['Private records protected from shared-PC caching', 'Protected'],
+                ['Instant parent alerts via offline-ready PWA', 'Delivered']
             ]
         },
         accountant: {
+            greeting: 'Calm fee counter, Accountant',
             k1l: 'Term Collection (BS)', k1v: 'NPR 42.8L',
-            k2l: 'InnoDB Lock Guard', k2v: '100% Idempotent',
+            k2l: 'Ledger Integrity', k2v: 'Zero Duplicates',
             rows: [
-                ['SELECT * FROM payments FOR UPDATE', 'Row Locked'],
-                ['Dual-Dated PDF Receipt #RCP-2083', 'Generated'],
-                ['Partial Payment & Concession Ledger', 'Balanced']
+                ['Row-level MySQL lock prevents double-billing', 'Locked Safe'],
+                ['Dual-dated PDF receipt #RCP-2083 printed', 'Issued'],
+                ['Partial payments & scholarship waivers balanced', 'Reconciled']
             ]
         },
         teacher: {
-            k1l: 'Assigned Classes', k1v: 'Grade 8A, 9B',
-            k2l: 'Marksheet Status', k2v: 'CDC 4.0 GPA',
+            greeting: 'Ready for class, Teacher',
+            k1l: 'Your Sections', k1v: 'Grade 8A, 9B',
+            k2l: 'Grading Scale', k2v: 'CDC 4.0 GPA',
             rows: [
-                ['Daily BS/AD Classroom Roll Call', 'Marked'],
-                ['Batch Spreadsheet Mark Entry', 'Moderated'],
-                ['Class-Isolated Study Materials', 'Published']
+                ['One-tap morning roll call in BS & AD', 'Completed'],
+                ['Fast spreadsheet-style term marks entry', 'Moderated'],
+                ['Syllabus & homework shared with your class', 'Published']
             ]
         },
         parent: {
-            k1l: 'Linked Children', k1v: '2 Students',
-            k2l: 'PWA Push Alerts', k2v: 'Subscribed',
+            greeting: 'Welcome back, Parent',
+            k1l: 'Your Children', k1v: '2 Linked',
+            k2l: 'School Updates', k2v: 'All Caught Up',
             rows: [
-                ['Term Exam Marksheet (Scratch PIN)', 'Unlocked'],
-                ['Monthly Fee Invoice & Receipt', 'Paid'],
-                ['Bus Route #04 & Attendance', 'On Time']
+                ['Term marksheet unlocked with Scratch PIN', 'Viewed'],
+                ['Monthly tuition invoice & PDF receipt', 'Paid'],
+                ['Morning bus route & attendance confirmed', 'On Time']
             ]
         }
     };
@@ -540,18 +542,17 @@ document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('.preview-tab').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             const d = roleData[btn.dataset.role];
+            document.getElementById('role-greeting').textContent = d.greeting;
             document.getElementById('kpi-1-label').textContent = d.k1l;
             document.getElementById('kpi-1-val').textContent = d.k1v;
             document.getElementById('kpi-2-label').textContent = d.k2l;
             document.getElementById('kpi-2-val').textContent = d.k2v;
-            const rowsEl = document.getElementById('preview-rows');
-            rowsEl.innerHTML = d.rows.map(([label, badge]) =>
+            document.getElementById('preview-rows').innerHTML = d.rows.map(([label, badge]) =>
                 `<div class="preview-row"><span>${label}</span><span class="preview-badge">${badge}</span></div>`
             ).join('');
         });
     });
 
-    // 2. Module Category Filtering
     document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -563,7 +564,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 3. Pricing Billing Toggle
     document.querySelectorAll('.toggle-opt').forEach(btn => {
         btn.addEventListener('click', () => {
             document.querySelectorAll('.toggle-opt').forEach(b => b.classList.remove('active'));
@@ -572,13 +572,12 @@ document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('.price-amount').forEach(el => {
                 const amount = parseInt(el.dataset[mode], 10);
                 el.innerHTML = amount === 0
-                    ? 'Free <span style="font-size:0.9rem; font-weight:500; color:var(--slate-600);">MIT</span>'
-                    : `NPR ${amount.toLocaleString()}<span style="font-size:0.85rem; font-weight:500; color:var(--slate-600);">/mo</span>`;
+                    ? 'Free <span style="font-size:0.9rem; font-weight:500; color:var(--ink-500);">MIT</span>'
+                    : `NPR ${amount.toLocaleString()}<span style="font-size:0.85rem; font-weight:500; color:var(--ink-500);">/mo</span>`;
             });
         });
     });
 
-    // 4. Plan Pre-fill into Demo Form
     document.querySelectorAll('.select-plan-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             const select = document.getElementById('interested_plan');
@@ -586,14 +585,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 5. FAQ Accordion
     document.querySelectorAll('.faq-q').forEach(btn => {
         btn.addEventListener('click', () => {
             btn.closest('.faq-item').classList.toggle('open');
         });
     });
 
-    // 6. AJAX Demo Request Submission
     const demoForm = document.getElementById('demo-request-form');
     const demoFeedback = document.getElementById('demo-ajax-feedback');
     if (demoForm) {
@@ -629,7 +626,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 7. AJAX Newsletter Submission
     const newsForm = document.getElementById('newsletter-form');
     const newsFeedback = document.getElementById('newsletter-feedback');
     if (newsForm) {
