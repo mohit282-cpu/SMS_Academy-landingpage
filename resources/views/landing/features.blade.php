@@ -1,13 +1,11 @@
 @extends('layouts.landing')
 
 @section('content')
-<!-- FEATURE MODULES -->
 <section class="section" id="features">
     <div class="container">
         <div class="section-header">
-            <span class="section-tag">Thoughtful Workflows</span>
-            <h2>Designed around <em>real school days</em>, not spreadsheet workarounds</h2>
-            <p>Every module below is stored in MySQL and crafted to remove repetitive paperwork for your staff and families.</p>
+            <h1>Everything your school team needs in one calm workspace.</h1>
+            <p>Filter by department to see how SMS Academy supports admissions, daily roll call, exam grading, fee billing, and library loans.</p>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter feature modules">
@@ -19,11 +17,11 @@
 
         <div class="modules-grid" id="modules-grid">
             @foreach ($modules as $module)
-                <article class="module-card" data-category="{{ $module->category }}">
+                <article class="module-card liquid-glass-card" data-category="{{ $module->category }}">
                     <div class="module-head">
-                            <div class="module-icon">
-                                @include('partials.icon', ['type' => $module->icon, 'size' => '1.5rem', 'color' => '#6FD3E8'])
-                            </div>
+                        <div class="module-icon">
+                            @include('partials.icon', ['type' => $module->icon, 'size' => '1.35rem', 'color' => '#A93B1D'])
+                        </div>
                         @if($module->badge)
                             <span class="module-badge">{{ $module->badge }}</span>
                         @endif

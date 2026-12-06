@@ -2,21 +2,31 @@
 
 @section('content')
 <!-- SECTION 1: HERO WITH REAL DESKTOP & MOBILE SCREENSHOTS -->
-<section class="dn-room hero" id="agy-hero">
-    <canvas id="agy-particles-canvas" aria-hidden="true"></canvas>
+<section class="hero">
     <div class="container hero-grid">
         <div class="dn-hero-stagger">
             <div class="dn-eyebrow">
-                <span class="dn-roll-dot" style="--dot:#D45D3B;"></span>
-                Built for Nepali Schools &amp; Colleges · Dual BS &amp; AD Calendar
+                @include('partials.icon', ['type' => 'calendar', 'size' => '0.95rem', 'color' => '#B84323'])
+                <span>Built for Nepali Schools · Dual BS &amp; AD</span>
             </div>
-            <h1>Run your whole school <span style="position:relative; display:inline-block;">without chasing spreadsheets.<svg viewBox="0 0 220 14" fill="none" style="position:absolute; left:0; bottom:-6px; width:100%; height:10px; pointer-events:none;" aria-hidden="true"><path d="M3 10C55 3 145 2 217 9" stroke="#D45D3B" stroke-width="3.5" stroke-linecap="round"/></svg></span><span class="dn-caret" aria-hidden="true"></span></h1>
+            <h1>
+                Run your whole school without chasing
+                <em class="hero-word-underline">
+                    spreadsheets.
+                    <svg viewBox="0 0 240 14" fill="none" style="position:absolute; left:0; bottom:-5px; width:100%; height:10px; pointer-events:none;" aria-hidden="true">
+                        <path d="M3 10C65 3 165 2 237 9" stroke="#B84323" stroke-width="3.4" stroke-linecap="round"/>
+                    </svg>
+                </em>
+            </h1>
             <p class="hero-lead">
                 Admissions, daily attendance, fee billing, exam report cards, library loans, and parent updates stay connected in one place—so your staff never enters the same student details twice.
             </p>
 
             <div class="hero-ctas">
-                <a href="#demo" class="btn btn-brand btn-lg">Book a Free Demo</a>
+                <a href="{{ route('landing.demo') }}" class="btn btn-brand btn-lg">
+                    <span>Book a Free Demo</span>
+                    @include('partials.icon', ['type' => 'arrow-right', 'size' => '1rem'])
+                </a>
                 <a href="#tour" class="btn btn-outline btn-lg">See Inside the Software</a>
             </div>
 
@@ -36,21 +46,21 @@
             </div>
         </div>
 
-        <!-- Real Live Desktop + Mobile Product Screenshots -->
+        <!-- Real Live Uncropped Desktop + Mobile Product Screenshots -->
         <div class="hero-showcase" aria-label="Real SMS Academy Desktop and Mobile Software Screenshots">
             <div class="desktop-frame">
                 <div class="desktop-frame-bar">
                     <div class="frame-dots"><span></span><span></span><span></span></div>
-                    <span>one.smsacademy0.dpdns.org — Live School Dashboard</span>
+                    <span>one.smsacademy0.dpdns.org — Desktop Dashboard</span>
                 </div>
                 <img src="{{ asset('screenshots/desktop-dashboard.webp') }}"
-                     alt="SMS Academy live desktop dashboard showing school overview, attendance, and quick actions"
+                     alt="SMS Academy live desktop dashboard showing student overview, teachers, classes, and quick daily tasks"
                      width="1440" height="900">
             </div>
             <div class="mobile-frame">
                 <img src="{{ asset('screenshots/mobile-dashboard.webp') }}"
-                     alt="SMS Academy mobile phone dashboard view"
-                     width="390" height="844">
+                     alt="SMS Academy mobile phone dashboard showing compact top bar and bottom Liquid Glass navigation dock"
+                     width="780" height="1688">
             </div>
         </div>
     </div>
@@ -74,102 +84,143 @@
     </div>
 </div>
 
-<!-- SECTION 2: END-TO-END SCHOOL LIFECYCLE & INTERACTIVE SCREEN TOUR -->
-<section class="section section-alt" id="tour">
+<!-- SECTION 2: END-TO-END SCHOOL LIFECYCLE & BESPOKE WORKFLOW SVG -->
+<section class="section" id="tour">
     <div class="container dn-reveal">
         <div class="section-header">
-            <span class="section-tag">How It Helps Every Day</span>
             <h2>From first admission to graduation—every school task connects automatically.</h2>
             <p>When your front desk admits a student once, their class roster, attendance register, fee ledger, library card, and parent portal are ready right away.</p>
         </div>
 
+        <!-- Custom Hand-Crafted Editorial Flow Diagram (SVG) -->
+        <div class="liquid-glass-card workflow-svg-card" style="margin-bottom: 28px; padding: 20px 24px;">
+            <svg viewBox="0 0 1000 110" width="1000" height="110" style="width:100%; height:auto; display:block;" fill="none" role="img" aria-label="Connected school workflow from Admission to Parent Updates">
+                <path d="M90 42 C 190 12, 230 72, 310 42 S 440 12, 510 42 S 650 72, 720 42 S 850 12, 910 42" stroke="#1E5F63" stroke-width="2.2" stroke-dasharray="6 6" stroke-linecap="round"/>
+                <circle cx="90" cy="42" r="18" fill="#FCECE6" stroke="#B84323" stroke-width="2"/>
+                <text x="90" y="47" text-anchor="middle" fill="#A93B1D" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">01</text>
+                <text x="90" y="84" text-anchor="middle" fill="#23201C" font-size="13" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Admission</text>
+
+                <circle cx="300" cy="42" r="18" fill="#E2F2EC" stroke="#19543E" stroke-width="2"/>
+                <text x="300" y="47" text-anchor="middle" fill="#19543E" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">02</text>
+                <text x="300" y="84" text-anchor="middle" fill="#23201C" font-size="13" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Roll Call (BS/AD)</text>
+
+                <circle cx="505" cy="42" r="18" fill="#E4EFF9" stroke="#1D4B7A" stroke-width="2"/>
+                <text x="505" y="47" text-anchor="middle" fill="#1D4B7A" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">03</text>
+                <text x="505" y="84" text-anchor="middle" fill="#23201C" font-size="13" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Exams &amp; GPA</text>
+
+                <circle cx="710" cy="42" r="18" fill="#FCECE6" stroke="#B84323" stroke-width="2"/>
+                <text x="710" y="47" text-anchor="middle" fill="#A93B1D" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">04</text>
+                <text x="710" y="84" text-anchor="middle" fill="#23201C" font-size="13" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Fee Receipts</text>
+
+                <circle cx="910" cy="42" r="18" fill="#E2F2EC" stroke="#19543E" stroke-width="2"/>
+                <text x="910" y="47" text-anchor="middle" fill="#19543E" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">05</text>
+                <text x="910" y="84" text-anchor="middle" fill="#23201C" font-size="13" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Parent Phone</text>
+            </svg>
+        </div>
+
         <!-- 5-Stage School Year Lifecycle -->
         <div class="lifecycle-grid">
-            <div class="lifecycle-step dn-card-raise">
+            <div class="lifecycle-step liquid-glass-card">
                 <span class="lifecycle-num">STEP 01</span>
-                <h4>Admission &amp; Parent Link</h4>
+                <h3>Admission &amp; Parent Link</h3>
                 <p>Register students with BS/AD birth dates, assign an admission number, and link siblings to one parent login.</p>
             </div>
-            <div class="lifecycle-step dn-card-raise">
+            <div class="lifecycle-step liquid-glass-card">
                 <span class="lifecycle-num">STEP 02</span>
-                <h4>Daily Attendance &amp; Classes</h4>
+                <h3>Daily Attendance &amp; Classes</h3>
                 <p>Teachers mark classroom roll call in seconds, share homework &amp; notes, and follow conflict-free timetables.</p>
             </div>
-            <div class="lifecycle-step dn-card-raise">
+            <div class="lifecycle-step liquid-glass-card">
                 <span class="lifecycle-num">STEP 03</span>
-                <h4>Exams &amp; Marksheets</h4>
+                <h3>Exams &amp; Marksheets</h3>
                 <p>Enter term marks in a clean grid, review class broadsheets, and issue PIN-protected PDF report cards.</p>
             </div>
-            <div class="lifecycle-step dn-card-raise">
+            <div class="lifecycle-step liquid-glass-card">
                 <span class="lifecycle-num">STEP 04</span>
-                <h4>Fee Counter &amp; Library</h4>
+                <h3>Fee Counter &amp; Library</h3>
                 <p>Collect tuition, bus, and hostel fees in NPR with zero double-charging, and track library books &amp; fines.</p>
             </div>
-            <div class="lifecycle-step dn-card-raise">
+            <div class="lifecycle-step liquid-glass-card">
                 <span class="lifecycle-num">STEP 05</span>
-                <h4>Promotion &amp; Alumni</h4>
+                <h3>Promotion &amp; Alumni</h3>
                 <p>Move passing classes up to the next academic year in bulk and keep graduated student records safely archived.</p>
             </div>
         </div>
 
-        <!-- Interactive "Inside the Software" Tour with Real Desktop + Mobile Screenshots -->
-        <div class="section-header" style="margin-bottom: 24px;">
-            <span class="section-tag">Real Software Preview</span>
-            <h2 style="font-size: clamp(1.6rem, 2.8vw, 2.2rem);">Click any school desk below to inspect the real screens.</h2>
+        <!-- Interactive "Inside the Software" Tour with Uncropped Desktop + Mobile Screenshots -->
+        <div class="section-header" style="margin-bottom: 22px;">
+            <h2 style="font-size: clamp(1.55rem, 2.7vw, 2.1rem);">Click any school desk below to inspect the real desktop and mobile screens.</h2>
         </div>
 
         <div class="tour-shell">
             <div class="tour-nav" role="tablist" aria-label="Software Workspace Tour">
                 <button type="button" class="tour-btn active" data-tour="admissions">
-                    <strong>1. Admissions &amp; Student Records</strong>
-                    <span>Student profiles, sibling links &amp; class rosters</span>
+                    @include('partials.icon', ['type' => 'academic', 'size' => '1.3rem', 'color' => '#FDBA74'])
+                    <div>
+                        <strong>1. Admissions &amp; Student Records</strong>
+                        <span>Student profiles, sibling links &amp; class rosters</span>
+                    </div>
                 </button>
                 <button type="button" class="tour-btn" data-tour="attendance">
-                    <strong>2. Daily Attendance (BS &amp; AD)</strong>
-                    <span>Fast classroom roll call on tablet, phone &amp; PC</span>
+                    @include('partials.icon', ['type' => 'calendar', 'size' => '1.3rem', 'color' => '#FDBA74'])
+                    <div>
+                        <strong>2. Daily Attendance (BS &amp; AD)</strong>
+                        <span>Fast classroom roll call on tablet, phone &amp; PC</span>
+                    </div>
                 </button>
                 <button type="button" class="tour-btn" data-tour="exams">
-                    <strong>3. Exams, CDC Grading &amp; Marksheets</strong>
-                    <span>Batch mark entry, 4.0 GPA &amp; report cards</span>
+                    @include('partials.icon', ['type' => 'exams', 'size' => '1.3rem', 'color' => '#FDBA74'])
+                    <div>
+                        <strong>3. Exams, CDC Grading &amp; Marksheets</strong>
+                        <span>Batch mark entry, 4.0 GPA &amp; report cards</span>
+                    </div>
                 </button>
                 <button type="button" class="tour-btn" data-tour="billing">
-                    <strong>4. Fee Counter &amp; Payment Receipts</strong>
-                    <span>Monthly invoices, partial payments &amp; PDF receipts</span>
+                    @include('partials.icon', ['type' => 'finance', 'size' => '1.3rem', 'color' => '#FDBA74'])
+                    <div>
+                        <strong>4. Fee Counter &amp; Payment Receipts</strong>
+                        <span>Monthly invoices, partial payments &amp; PDF receipts</span>
+                    </div>
                 </button>
                 <button type="button" class="tour-btn" data-tour="library">
-                    <strong>5. Library Catalog &amp; Book Loans</strong>
-                    <span>Book inventory, issue/return &amp; overdue fines</span>
+                    @include('partials.icon', ['type' => 'library', 'size' => '1.3rem', 'color' => '#FDBA74'])
+                    <div>
+                        <strong>5. Library Catalog &amp; Book Loans</strong>
+                        <span>Book inventory, issue/return &amp; overdue fines</span>
+                    </div>
                 </button>
             </div>
 
             <div class="tour-screen" id="tour-screen">
                 <div>
                     <div class="tour-screen-head">
-                        <h3 id="tour-title" style="margin:0; font-family:var(--font-display); font-size:1.55rem;">Admissions &amp; Student Records</h3>
+                        <h3 id="tour-title" style="margin:0; font-family:var(--font-display); font-size:1.5rem;">Admissions &amp; Student Records</h3>
                         <span class="tour-screen-badge" id="tour-badge">Front Office &amp; Admin</span>
                     </div>
                     <p id="tour-desc" style="margin:0; color:var(--dn-on-navy-2); font-size:0.93rem;">
                         Keep every student’s admission number, photo, BS/AD birthday, Palika address, and parent contact in one organized place—with siblings automatically linked to a single parent account.
                     </p>
                     <ul class="tour-points" id="tour-points">
-                        <li>✓ Automatic admission numbers (ADM_No)</li>
-                        <li>✓ Siblings linked under one parent login</li>
-                        <li>✓ Bulk class promotion at year-end</li>
-                        <li>✓ Graduated alumni archive</li>
+                        <li><span>Automatic admission numbers (ADM_No)</span></li>
+                        <li><span>Siblings linked under one parent login</span></li>
+                        <li><span>Bulk class promotion at year-end</span></li>
+                        <li><span>Graduated alumni archive</span></li>
                     </ul>
                 </div>
 
-                <div class="tour-visual">
+                <div class="tour-visual-pair">
                     <img id="tour-desktop-img"
                          class="tour-desktop-shot"
                          src="{{ asset('screenshots/desktop-admissions.webp') }}"
-                         alt="SMS Academy Admissions and Student Records desktop screen"
+                         alt="SMS Academy Admissions desktop screen"
                          loading="lazy">
-                    <img id="tour-mobile-img"
-                         class="tour-mobile-shot"
-                         src="{{ asset('screenshots/mobile-dashboard.webp') }}"
-                         alt="SMS Academy mobile screen preview"
-                         loading="lazy">
+                    <div class="tour-mobile-wrap">
+                        <img id="tour-mobile-img"
+                             class="tour-mobile-shot"
+                             src="{{ asset('screenshots/mobile-admissions.webp') }}"
+                             alt="SMS Academy Admissions mobile screen"
+                             loading="lazy">
+                    </div>
                 </div>
             </div>
         </div>
@@ -177,49 +228,64 @@
 </section>
 
 <!-- SECTION 3: TRUE MOBILE EXPERIENCE GALLERY -->
-<section class="section section-surface">
+<section class="section" id="mobile-views">
     <div class="container dn-reveal">
         <div class="section-header">
-            <span class="section-tag">Works On Any Phone</span>
             <h2>Teachers, accountants, and parents can use it right from their phones.</h2>
-            <p>No Play Store or App Store download required. Open it in Chrome or Safari and pin it to your home screen for quick daily roll call, fee checks, and report cards.</p>
+            <p>Every mobile screen includes the floating Liquid Glass navigation bar at the bottom so daily roll call, fee checks, and report cards feel natural with one thumb.</p>
         </div>
 
         <div class="mobile-gallery-grid">
-            <div class="mobile-shot-card dn-card-raise">
-                <img src="{{ asset('screenshots/mobile-dashboard.webp') }}" alt="Mobile dashboard view on 390px phone screen" loading="lazy">
+            <div class="mobile-shot-card liquid-glass-card">
+                <div class="mobile-shot-phone">
+                    <img src="{{ asset('screenshots/mobile-dashboard.webp') }}" alt="Mobile dashboard view on 390px phone screen" loading="lazy">
+                </div>
                 <strong>School Overview</strong>
-                <span>Quick daily summary</span>
+                <span>Quick daily summary &amp; notices</span>
             </div>
-            <div class="mobile-shot-card dn-card-raise">
-                <img src="{{ asset('screenshots/mobile-attendance.webp') }}" alt="Mobile student attendance roll call screen" loading="lazy">
+            <div class="mobile-shot-card liquid-glass-card">
+                <div class="mobile-shot-phone">
+                    <img src="{{ asset('screenshots/mobile-admissions.webp') }}" alt="Mobile student admission form screen" loading="lazy">
+                </div>
+                <strong>Student Admissions</strong>
+                <span>4-step enrollment on mobile</span>
+            </div>
+            <div class="mobile-shot-card liquid-glass-card">
+                <div class="mobile-shot-phone">
+                    <img src="{{ asset('screenshots/mobile-attendance.webp') }}" alt="Mobile student attendance roll call screen" loading="lazy">
+                </div>
                 <strong>Classroom Roll Call</strong>
-                <span>Mark present or absent fast</span>
+                <span>Mark BS/AD attendance fast</span>
             </div>
-            <div class="mobile-shot-card dn-card-raise">
-                <img src="{{ asset('screenshots/mobile-billing.webp') }}" alt="Mobile student fee invoices and payments screen" loading="lazy">
-                <strong>Fee Invoices</strong>
-                <span>Check dues &amp; receipts</span>
+            <div class="mobile-shot-card liquid-glass-card">
+                <div class="mobile-shot-phone">
+                    <img src="{{ asset('screenshots/mobile-billing.webp') }}" alt="Mobile student fee invoices and payments screen" loading="lazy">
+                </div>
+                <strong>Fee Counter</strong>
+                <span>Check ledgers &amp; print receipts</span>
             </div>
-            <div class="mobile-shot-card dn-card-raise">
-                <img src="{{ asset('screenshots/mobile-exams.webp') }}" alt="Mobile exam marks entry screen" loading="lazy">
+            <div class="mobile-shot-card liquid-glass-card">
+                <div class="mobile-shot-phone">
+                    <img src="{{ asset('screenshots/mobile-exams.webp') }}" alt="Mobile exam marks entry screen" loading="lazy">
+                </div>
                 <strong>Exam Marks</strong>
-                <span>Enter &amp; review grades</span>
+                <span>Enter &amp; review term grades</span>
             </div>
-            <div class="mobile-shot-card dn-card-raise">
-                <img src="{{ asset('screenshots/mobile-library.webp') }}" alt="Mobile library catalogue and loans screen" loading="lazy">
+            <div class="mobile-shot-card liquid-glass-card">
+                <div class="mobile-shot-phone">
+                    <img src="{{ asset('screenshots/mobile-library.webp') }}" alt="Mobile library catalogue and loans screen" loading="lazy">
+                </div>
                 <strong>Library Desk</strong>
-                <span>Track books &amp; returns</span>
+                <span>Track books, loans &amp; returns</span>
             </div>
         </div>
     </div>
 </section>
 
 <!-- SECTION 4: FEATURE MODULES FROM DATABASE -->
-<section class="section section-alt" id="features">
+<section class="section" id="features">
     <div class="container dn-reveal">
         <div class="section-header">
-            <span class="section-tag">Complete School Toolkit</span>
             <h2>Everything your campus needs in one calm workspace.</h2>
             <p>Filter by department to see how SMS Academy supports your academic team, fee counter, library, and families.</p>
         </div>
@@ -233,17 +299,10 @@
 
         <div class="modules-grid" id="modules-grid">
             @foreach ($modules as $module)
-                <article class="module-card" data-category="{{ $module->category }}">
+                <article class="module-card liquid-glass-card" data-category="{{ $module->category }}">
                     <div class="module-head">
                         <div class="module-icon">
-                            @switch($module->icon)
-                                @case('academic') 🎓 @break
-                                @case('exams') 📊 @break
-                                @case('finance') 💳 @break
-                                @case('calendar') 📅 @break
-                                @case('library') 📚 @break
-                                @default 🛡️
-                            @endswitch
+                            @include('partials.icon', ['type' => $module->icon, 'size' => '1.35rem', 'color' => '#A93B1D'])
                         </div>
                         @if($module->badge)
                             <span class="module-badge">{{ $module->badge }}</span>
@@ -264,14 +323,14 @@
 </section>
 
 <!-- SECTION 5: 7-ROLE ACCESS & NEPAL CALENDAR -->
-<section class="section section-surface" id="rbac">
+<section class="section" id="rbac">
     <div class="container dn-reveal">
         <div class="section-header">
-            <span class="section-tag">Clear Responsibilities</span>
             <h2>Everyone sees what they need—and nothing they shouldn’t.</h2>
             <p>Teachers only see their assigned classes, parents only see their own children, and fee records stay strictly within the accounts desk.</p>
         </div>
 
+        <div class="rbac-mobile-hint">Swipe sideways to see all 7 roles →</div>
         <div class="rbac-wrap">
             <div class="table-scroll">
                 <table class="rbac-table">
@@ -307,9 +366,8 @@
         </div>
 
         <div class="split-grid" id="architecture">
-            <div class="panel-card">
-                <span class="section-tag">Built for Nepal</span>
-                <h3 style="font-family:var(--font-display); font-size:1.5rem; margin:0 0 10px;">Bikram Sambat (BS) &amp; AD Dates Everywhere</h3>
+            <div class="panel-card liquid-glass-card">
+                <h3 style="font-family:var(--font-display); font-size:1.45rem; margin:0 0 10px;">Bikram Sambat (BS) &amp; AD Dates Everywhere</h3>
                 <p style="color: var(--dn-ink-2); font-size: 0.92rem; margin-bottom: 14px;">
                     Admissions, daily attendance, holiday calendars, and fee receipts show both <strong>Nepali (BS)</strong> and <strong>English (AD)</strong> dates—with all 7 Provinces, 77 Districts, and 753 Palikas built in.
                 </p>
@@ -320,9 +378,8 @@
                 </ul>
             </div>
 
-            <div class="panel-card">
-                <span class="section-tag">Clean Onboarding</span>
-                <h3 style="font-family:var(--font-display); font-size:1.5rem; margin:0 0 10px;">Start Fresh With Zero Leftover Test Data</h3>
+            <div class="panel-card liquid-glass-card">
+                <h3 style="font-family:var(--font-display); font-size:1.45rem; margin:0 0 10px;">Start Fresh With Zero Leftover Test Data</h3>
                 <p style="color: var(--dn-ink-2); font-size: 0.92rem; margin-bottom: 14px;">
                     When your school goes live, you start with a completely clean system—your own school name, crest, active BS academic session, and administrator login, with zero sample students cluttering your registers.
                 </p>
@@ -337,10 +394,9 @@
 </section>
 
 <!-- SECTION 6: PRICING / DEPLOYMENT -->
-<section class="section section-alt" id="pricing">
+<section class="section" id="pricing">
     <div class="container dn-reveal">
         <div class="section-header">
-            <span class="section-tag">Flexible Plans</span>
             <h2>Host it on your own school server, or let our team manage it for you.</h2>
             <p>Choose the option that fits your school’s size and IT comfort level.</p>
         </div>
@@ -352,7 +408,7 @@
 
         <div class="pricing-grid">
             @foreach ($plans as $plan)
-                <article class="price-card {{ $plan->is_popular ? 'popular' : '' }}">
+                <article class="price-card liquid-glass-card {{ $plan->is_popular ? 'popular' : '' }}">
                     @if ($plan->is_popular)
                         <span class="popular-tag">Most Popular</span>
                     @endif
@@ -381,7 +437,7 @@
                             {{ $plan->cta_label }}
                         </a>
                     @else
-                        <a href="#demo" class="btn {{ $plan->is_popular ? 'btn-brand' : 'btn-outline' }} select-plan-btn" data-plan="{{ $plan->name }}" style="margin-top:auto;">
+                        <a href="{{ route('landing.demo') }}?plan={{ urlencode($plan->name) }}" class="btn {{ $plan->is_popular ? 'btn-brand' : 'btn-outline' }} select-plan-btn" data-plan="{{ $plan->name }}" style="margin-top:auto;">
                             {{ $plan->cta_label }}
                         </a>
                     @endif
@@ -392,10 +448,9 @@
 </section>
 
 <!-- SECTION 7: FAQ -->
-<section class="dn-room dn-room-dark section" id="faq">
+<section class="dn-room-dark section" id="faq">
     <div class="container dn-reveal">
         <div class="section-header">
-            <span class="section-tag">Common Questions</span>
             <h2>The questions schools usually ask before getting started.</h2>
             <p>Clear, honest answers—no call required.</p>
         </div>
@@ -415,10 +470,9 @@
 </section>
 
 <!-- SECTION 8: DEMO REQUEST FORM -->
-<section class="section section-surface" id="demo">
+<section class="section" id="demo">
     <div class="container demo-grid dn-reveal">
         <div>
-            <span class="section-tag">Guided Walkthrough</span>
             <h2 style="font-family:var(--font-display); font-size: clamp(2rem, 3.3vw, 2.75rem); margin: 0 0 14px; line-height:1.1;">
                 See SMS Academy running with your own school’s timetable and fee structure.
             </h2>
@@ -432,7 +486,7 @@
             </ul>
         </div>
 
-        <div class="demo-form-card dn-card">
+        <div class="demo-form-card liquid-glass-card">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px;">
                 <h3 style="margin: 0; font-family:var(--font-display); font-size:1.45rem;">Let’s walk through it together</h3>
                 <span id="draft-status" style="font-size:0.76rem; color:var(--dn-muted); display:none;">Saved just now</span>
@@ -500,7 +554,10 @@
                         <textarea id="message" name="message" rows="3" class="form-control" placeholder="e.g. Fee receipts, BS/AD attendance, or exam marksheets...">{{ old('message') }}</textarea>
                     </div>
                     <div class="form-group full">
-                        <button type="submit" class="btn btn-brand btn-lg" style="width:100%;">Send it over →</button>
+                        <button type="submit" class="btn btn-brand btn-lg" style="width:100%;">
+                            <span>Send it over</span>
+                            @include('partials.icon', ['type' => 'arrow-right', 'size' => '1rem'])
+                        </button>
                     </div>
                 </div>
             </form>
@@ -518,23 +575,23 @@ document.addEventListener('DOMContentLoaded', () => {
             badge: 'Front Office & Admin',
             desc: 'Keep every student’s admission number, photo, BS/AD birthday, Palika address, and parent contact in one organized place—with siblings automatically linked to a single parent account.',
             points: [
-                '✓ Automatic admission numbers (ADM_No)',
-                '✓ Siblings linked under one parent login',
-                '✓ Bulk class promotion at year-end',
-                '✓ Graduated alumni archive'
+                'Automatic admission numbers (ADM_No)',
+                'Siblings linked under one parent login',
+                'Bulk class promotion at year-end',
+                'Graduated alumni archive'
             ],
             desktop: @json(asset('screenshots/desktop-admissions.webp')),
-            mobile: @json(asset('screenshots/mobile-dashboard.webp'))
+            mobile: @json(asset('screenshots/mobile-admissions.webp'))
         },
         attendance: {
             title: 'Daily Attendance (BS & AD)',
             badge: 'Teachers & Staff',
             desc: 'Take classroom attendance in a few taps on a tablet, phone, or computer. Track Present, Absent, Late, or Excused status and generate monthly registers for report cards.',
             points: [
-                '✓ One-tap classroom roll call',
-                '✓ Nepali (BS) & English (AD) dates synced',
-                '✓ Staff & teacher daily check-in logs',
-                '✓ Printable monthly attendance registers'
+                'One-tap classroom roll call',
+                'Nepali (BS) & English (AD) dates synced',
+                'Staff & teacher daily check-in logs',
+                'Printable monthly attendance registers'
             ],
             desktop: @json(asset('screenshots/desktop-attendance.webp')),
             mobile: @json(asset('screenshots/mobile-attendance.webp'))
@@ -544,10 +601,10 @@ document.addEventListener('DOMContentLoaded', () => {
             badge: 'Academic Office',
             desc: 'Run continuous assessments and final exams with Nepal CDC letter grading or 4.0 GPA. Teachers enter marks in a fast grid, and parents unlock report cards with a Scratch PIN.',
             points: [
-                '✓ Fast spreadsheet-style mark entry',
-                '✓ Nepal CDC letter grades (A+ to E) & GPA',
-                '✓ Class-wide broadsheet tabulation',
-                '✓ Watermarked PDF marksheets & PINs'
+                'Fast spreadsheet-style mark entry',
+                'Nepal CDC letter grades (A+ to E) & GPA',
+                'Class-wide broadsheet tabulation',
+                'Watermarked PDF marksheets & PINs'
             ],
             desktop: @json(asset('screenshots/desktop-exams.webp')),
             mobile: @json(asset('screenshots/mobile-exams.webp'))
@@ -557,10 +614,10 @@ document.addEventListener('DOMContentLoaded', () => {
             badge: 'Accountant Desk',
             desc: 'Set up class-wise tuition, bus, and hostel fees in NPR, record partial payments or scholarship waivers safely without duplicate entries, and print dual-dated PDF receipts.',
             points: [
-                '✓ Duplicate-safe payment recording',
-                '✓ Partial payments & fee concessions',
-                '✓ Instant dual-dated (BS/AD) PDF receipts',
-                '✓ Staff salary payroll & payslips'
+                'Duplicate-safe payment recording',
+                'Partial payments & fee concessions',
+                'Instant dual-dated (BS/AD) PDF receipts',
+                'Staff salary payroll & payslips'
             ],
             desktop: @json(asset('screenshots/desktop-billing.webp')),
             mobile: @json(asset('screenshots/mobile-billing.webp'))
@@ -570,10 +627,10 @@ document.addEventListener('DOMContentLoaded', () => {
             badge: 'Librarian Desk',
             desc: 'Catalog every book by ISBN and shelf location, let students and teachers request books online, issue and return copies cleanly, and calculate daily overdue fines automatically.',
             points: [
-                '✓ Searchable ISBN book catalog',
-                '✓ Online book reservation requests',
-                '✓ Issue, renewal & return tracking',
-                '✓ Automatic daily overdue fines'
+                'Searchable ISBN book catalog',
+                'Online book reservation requests',
+                'Issue, renewal & return tracking',
+                'Automatic daily overdue fines'
             ],
             desktop: @json(asset('screenshots/desktop-library.webp')),
             mobile: @json(asset('screenshots/mobile-library.webp'))
@@ -588,7 +645,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('tour-title').textContent = t.title;
             document.getElementById('tour-badge').textContent = t.badge;
             document.getElementById('tour-desc').textContent = t.desc;
-            document.getElementById('tour-points').innerHTML = t.points.map(p => `<li>${p}</li>`).join('');
+            document.getElementById('tour-points').innerHTML = t.points.map(p => `<li><span>${p}</span></li>`).join('');
             document.getElementById('tour-desktop-img').src = t.desktop;
             document.getElementById('tour-mobile-img').src = t.mobile;
         });
@@ -669,9 +726,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             demoFeedback.style.display = 'none';
             const submitBtn = demoForm.querySelector('button[type="submit"]');
-            const originalLabel = submitBtn.textContent;
             submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending your request...';
             try {
                 const res = await fetch(demoForm.action, {
                     method: 'POST',
@@ -697,90 +752,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 demoForm.submit();
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.textContent = originalLabel;
             }
         });
     }
 
-    // Zero-Gravity Warm Particle Canvas
-    const canvas = document.getElementById('agy-particles-canvas');
-    const hero = document.getElementById('agy-hero');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (canvas && hero && !reducedMotion) {
-        const ctx = canvas.getContext('2d');
-        const palette = ['#D45D3B', '#1F3A3D', '#E09F3E', '#2F6F5E'];
-        let w = 0, h = 0, particles = [];
-        const mouse = { x: -9999, y: -9999 };
-
-        const resize = () => {
-            const rect = hero.getBoundingClientRect();
-            w = canvas.width = rect.width;
-            h = canvas.height = rect.height;
-            const count = Math.min(54, Math.max(24, Math.floor((w * h) / 20000)));
-            particles = Array.from({ length: count }, () => ({
-                x: Math.random() * w,
-                y: Math.random() * h,
-                vx: (Math.random() - 0.5) * 0.3,
-                vy: -(0.15 + Math.random() * 0.35),
-                r: 1.4 + Math.random() * 2.1,
-                color: palette[Math.floor(Math.random() * palette.length)],
-                alpha: 0.22 + Math.random() * 0.45
-            }));
-        };
-
-        hero.addEventListener('mousemove', (e) => {
-            const rect = hero.getBoundingClientRect();
-            mouse.x = e.clientX - rect.left;
-            mouse.y = e.clientY - rect.top;
-        }, { passive: true });
-        hero.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
-        window.addEventListener('resize', resize, { passive: true });
-        resize();
-
-        const tick = () => {
-            ctx.clearRect(0, 0, w, h);
-            for (let i = 0; i < particles.length; i++) {
-                const p = particles[i];
-                const dx = p.x - mouse.x;
-                const dy = p.y - mouse.y;
-                const dist = Math.hypot(dx, dy);
-                if (dist < 130 && dist > 0) {
-                    const force = (130 - dist) / 130;
-                    p.x += (dx / dist) * force * 2.0;
-                    p.y += (dy / dist) * force * 2.0;
-                }
-                p.x += p.vx;
-                p.y += p.vy;
-                if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-                if (p.x < -10) p.x = w + 10;
-                if (p.x > w + 10) p.x = -10;
-
-                ctx.globalAlpha = p.alpha;
-                ctx.fillStyle = p.color;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fill();
-
-                for (let j = i + 1; j < particles.length; j++) {
-                    const q = particles[j];
-                    const d = Math.hypot(p.x - q.x, p.y - q.y);
-                    if (d < 100) {
-                        ctx.globalAlpha = (1 - d / 100) * 0.12;
-                        ctx.strokeStyle = '#D45D3B';
-                        ctx.lineWidth = 0.8;
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(q.x, q.y);
-                        ctx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-    }
-
-    // Scroll Reveal Observer
     const reveals = document.querySelectorAll('.dn-reveal');
     if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
@@ -790,7 +765,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.08 });
         reveals.forEach(el => observer.observe(el));
     } else {
         reveals.forEach(el => el.classList.add('is-visible'));

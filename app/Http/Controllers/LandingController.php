@@ -243,8 +243,8 @@ class LandingController extends Controller
                 ['key' => 'parent', 'label' => 'Parent', 'scope' => 'Linked children attendance, fees & marksheets'],
             ],
             'rows' => [
-                ['module' => 'System Settings & Clean Installer', 'super_admin' => 'full', 'admin' => 'none', 'accountant' => 'none', 'librarian' => 'none', 'teacher' => 'none', 'student' => 'none', 'parent' => 'none'],
-                ['module' => 'Audit Logs & Security Trail', 'super_admin' => 'full', 'admin' => 'none', 'accountant' => 'none', 'librarian' => 'none', 'teacher' => 'none', 'student' => 'none', 'parent' => 'none'],
+                ['module' => 'School Profile & Year Setup', 'super_admin' => 'full', 'admin' => 'none', 'accountant' => 'none', 'librarian' => 'none', 'teacher' => 'none', 'student' => 'none', 'parent' => 'none'],
+                ['module' => 'Activity History & Security', 'super_admin' => 'full', 'admin' => 'none', 'accountant' => 'none', 'librarian' => 'none', 'teacher' => 'none', 'student' => 'none', 'parent' => 'none'],
                 ['module' => 'Student Admissions & Profiles', 'super_admin' => 'full', 'admin' => 'full', 'accountant' => 'read', 'librarian' => 'read', 'teacher' => 'read', 'student' => 'read', 'parent' => 'read'],
                 ['module' => 'Student Daily Attendance (BS/AD)', 'super_admin' => 'full', 'admin' => 'full', 'accountant' => 'none', 'librarian' => 'none', 'teacher' => 'full', 'student' => 'read', 'parent' => 'read'],
                 ['module' => 'Marks Entry & CDC Tabulation', 'super_admin' => 'full', 'admin' => 'full', 'accountant' => 'none', 'librarian' => 'none', 'teacher' => 'full', 'student' => 'read', 'parent' => 'read'],

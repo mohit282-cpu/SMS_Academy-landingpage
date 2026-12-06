@@ -1,27 +1,28 @@
 @extends('layouts.landing')
 
 @section('content')
-<!-- DEMO REQUEST FORM -->
-<section class="demo-section" id="demo">
+<section class="section" id="demo">
     <div class="container demo-grid">
         <div>
-            <span class="section-tag" style="color: #FDBA74;">Let’s Talk</span>
-            <h2 style="font-family:var(--font-serif); font-size: clamp(1.9rem, 3.2vw, 2.6rem); margin: 0 0 16px; line-height:1.15;">
-                See how SMS Academy fits your school’s rhythm
-            </h2>
-            <p style="color: #D6D3D1; margin-bottom: 26px; font-size:1.02rem;">
-                Share your school details and we’ll save your inquiry directly to MySQL and prepare a personalized walkthrough with your province, Palika, and academic session.
+            <h1 style="font-family:var(--font-display); font-size: clamp(2rem, 3.4vw, 2.85rem); margin: 0 0 16px; line-height:1.12;">
+                See SMS Academy running with your own school’s timetable and fee structure.
+            </h1>
+            <p style="color: var(--dn-ink-2); margin-bottom: 24px; font-size:1.02rem; max-width: 52ch;">
+                Share a few details about your school and we’ll set up a calm 20-minute walkthrough covering admissions, BS/AD attendance, exam report cards, and fee receipts.
             </p>
-            <ul class="module-list" style="border-top-color: rgba(255,255,255,0.14); color: var(--bg-cream);">
-                <li>Zero-demo clean setup via <code>php artisan sms:install</code></li>
-                <li>Live walkthrough of BS/AD attendance, CDC grading &amp; fee receipts</li>
-                <li>Friendly migration check for your existing Excel sheets</li>
+            <ul class="module-list">
+                <li>Tailored to your classes, sections, and fee categories</li>
+                <li>Live walkthrough of teacher, accountant, and parent views</li>
+                <li>Friendly guidance for moving away from paper or Excel</li>
             </ul>
         </div>
 
-        <div class="demo-form-card">
-            <h3 style="font-family:var(--font-serif); font-size:1.45rem; margin: 0 0 6px;">Request a Guided Demo</h3>
-            <p style="margin: 0 0 20px; font-size: 0.88rem; color: var(--ink-500);">No pressure—just a clear 20-minute walkthrough.</p>
+        <div class="demo-form-card liquid-glass-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px;">
+                <h2 style="margin: 0; font-family:var(--font-display); font-size:1.45rem;">Let’s walk through it together</h2>
+                <span id="draft-status" style="font-size:0.76rem; color:var(--dn-muted); display:none;">Saved just now</span>
+            </div>
+            <p style="margin: 0 0 18px; font-size: 0.88rem; color: var(--dn-muted);">No sales pressure—just a helpful walkthrough for your team.</p>
 
             @if (session('demo_success'))
                 <div class="alert alert-success">{{ session('demo_success') }}</div>
@@ -72,19 +73,22 @@
                         </select>
                     </div>
                     <div class="form-group full">
-                        <label for="interested_plan">Deployment Preference</label>
+                        <label for="interested_plan">Preferred Plan</label>
                         <select id="interested_plan" name="interested_plan" class="form-control">
                             @foreach ($plans as $plan)
-                                <option value="{{ $plan->name }}">{{ $plan->name }}</option>
+                                <option value="{{ $plan->name }}" @if(old('interested_plan') === $plan->name || request('plan') === $plan->name) selected @endif>{{ $plan->name }}</option>
                             @endforeach
                         </select>
                     </div>
                     <div class="form-group full">
                         <label for="message">Anything specific you’d like to see?</label>
-                        <textarea id="message" name="message" rows="3" class="form-control" placeholder="e.g. Dual BS/AD marksheets, fee receipts, or library fines...">{{ old('message') }}</textarea>
+                        <textarea id="message" name="message" rows="3" class="form-control" placeholder="e.g. Fee receipts, BS/AD attendance, or exam marksheets...">{{ old('message') }}</textarea>
                     </div>
                     <div class="form-group full">
-                        <button type="submit" class="btn btn-warm btn-lg" style="width:100%;">Send Demo Request</button>
+                        <button type="submit" class="btn btn-brand btn-lg" style="width:100%;">
+                            <span>Send it over</span>
+                            @include('partials.icon', ['type' => 'arrow-right', 'size' => '1rem'])
+                        </button>
                     </div>
                 </div>
             </form>
@@ -97,7 +101,37 @@
 <script>
 const demoForm = document.getElementById('demo-request-form');
 const demoFeedback = document.getElementById('demo-ajax-feedback');
+const draftStatus = document.getElementById('draft-status');
+const DRAFT_KEY = 'sms_academy_demo_draft';
+
 if (demoForm) {
+    try {
+        const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+        Object.entries(saved).forEach(([name, val]) => {
+            const field = demoForm.elements.namedItem(name);
+            if (field && !field.value && val) field.value = val;
+        });
+        if (Object.keys(saved).length && draftStatus) {
+            draftStatus.style.display = 'inline';
+            draftStatus.textContent = 'Draft restored';
+        }
+    } catch {}
+
+    demoForm.addEventListener('input', () => {
+        const data = {};
+        ['full_name', 'email', 'phone', 'school_name', 'province', 'student_count_range', 'interested_plan', 'message'].forEach(k => {
+            const el = demoForm.elements.namedItem(k);
+            if (el && el.value) data[k] = el.value;
+        });
+        try {
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+            if (draftStatus) {
+                draftStatus.style.display = 'inline';
+                draftStatus.textContent = 'Saved just now';
+            }
+        } catch {}
+    });
+
     demoForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         demoFeedback.style.display = 'none';
@@ -116,11 +150,13 @@ if (demoForm) {
             demoFeedback.style.display = 'block';
             if (res.ok) {
                 demoFeedback.className = 'alert alert-success';
-                demoFeedback.textContent = `${json.message} (Ref: ${json.reference_id})`;
+                demoFeedback.textContent = `Got it! We'll be in touch soon. (Ref: ${json.reference_id})`;
                 demoForm.reset();
+                localStorage.removeItem(DRAFT_KEY);
+                if (draftStatus) draftStatus.style.display = 'none';
             } else {
                 demoFeedback.className = 'alert alert-error';
-                demoFeedback.textContent = json.message || 'Please check the form fields.';
+                demoFeedback.textContent = json.message || "Hmm, one of the fields didn't look quite right. Could you double-check and try again?";
             }
         } catch {
             demoForm.submit();

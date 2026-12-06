@@ -1,21 +1,20 @@
 @extends('layouts.landing')
 
 @section('content')
-<!-- RBAC MATRIX & NEPAL LOCALIZATION -->
-<section class="section section-surface" id="rbac">
+<section class="section" id="rbac">
     <div class="container">
         <div class="section-header">
-            <span class="section-tag">Respectful Boundaries</span>
-            <h2>Everyone sees <em>exactly</em> what they need—nothing overwhelming</h2>
-            <p>Teachers focus on their own classrooms, parents see their own children, and accountants work in calm, lock-protected ledgers.</p>
+            <h1>Everyone sees what they need—and nothing they shouldn’t.</h1>
+            <p>Teachers only see their assigned classrooms, parents only see their own children, and fee records stay strictly within the accounts desk.</p>
         </div>
 
+        <div class="rbac-mobile-hint">Swipe sideways to see all 7 roles →</div>
         <div class="rbac-wrap">
             <div class="table-scroll">
                 <table class="rbac-table">
                     <thead>
                         <tr>
-                            <th>School Workflow</th>
+                            <th>School Area</th>
                             @foreach ($rbacMatrix['roles'] as $role)
                                 <th title="{{ $role['scope'] }}">{{ $role['label'] }}</th>
                             @endforeach
@@ -45,28 +44,28 @@
         </div>
 
         <div class="split-grid" id="architecture">
-            <div class="panel-card">
-                <span class="section-tag">Local Context First</span>
-                <h3 style="font-family:var(--font-serif); font-size:1.35rem; margin:0 0 10px;">Dual BS/AD Calendar &amp; Nepal Governance</h3>
-                <p style="color: var(--ink-700); font-size: 0.94rem; margin-bottom: 16px;">
-                    No awkward date conversions. Every admission, holiday, attendance register, and receipt speaks both <strong>Bikram Sambat (BS)</strong> and <strong>Gregorian (AD)</strong>, with all <strong>7 Provinces</strong>, <strong>77 Districts</strong>, and <strong>753 Palikas</strong> ready out of the box.
+            <div class="panel-card liquid-glass-card">
+                <h2 style="font-family:var(--font-display); font-size:1.5rem; margin:0 0 10px;">Bikram Sambat (BS) &amp; AD Dates Everywhere</h2>
+                <p style="color: var(--dn-ink-2); font-size: 0.94rem; margin-bottom: 16px;">
+                    Every admission, holiday, attendance register, and fee receipt supports both <strong>Nepali (BS)</strong> and <strong>English (AD)</strong> dates—with all <strong>7 Provinces</strong>, <strong>77 Districts</strong>, and <strong>753 Palikas</strong> included out of the box.
                 </p>
                 <ul class="module-list">
-                    <li>Algorithmic BS ↔ AD datepicker &amp; FullCalendar events</li>
-                    <li>NPR (Rs.) ledger formatting &amp; bilingual English / Devanagari certificates</li>
-                    <li>Nepal IEMIS school profile &amp; SEE candidate JSON export</li>
+                    <li>Nepali &amp; English datepicker across every school form</li>
+                    <li>NPR (Rs.) fee ledgers &amp; bilingual English / Devanagari certificates</li>
+                    <li>Nepal IEMIS school profile &amp; SEE candidate readiness</li>
                 </ul>
             </div>
 
-            <div class="terminal-card">
-                <div class="comment"># Handover a brand-new school in one calm command</div>
-                <div class="cmd">$ git clone https://github.com/mohit282-cpu/SMS_Laravel.git</div>
-                <div class="cmd">$ composer install --no-dev --optimize-autoloader</div>
-                <div class="cmd">$ php artisan sms:install --force \</div>
-                <div>&nbsp;&nbsp;--school-name="Apex Model Secondary School" \</div>
-                <div>&nbsp;&nbsp;--school-address="Birendranagar-4, Surkhet" \</div>
-                <div>&nbsp;&nbsp;--session="2083/84 BS"</div>
-                <div class="comment" style="margin-top:12px;">✓ MySQL InnoDB verified • 753 Palikas seeded • Super Admin ready</div>
+            <div class="panel-card liquid-glass-card">
+                <h2 style="font-family:var(--font-display); font-size:1.5rem; margin:0 0 10px;">Clean First-Day Handover for Your School</h2>
+                <p style="color: var(--dn-ink-2); font-size: 0.94rem; margin-bottom: 16px;">
+                    When your school launches, you start with a completely clean workspace—your school name, logo, active BS session, and administrator login, with zero sample students or dummy fee invoices.
+                </p>
+                <ul class="module-list">
+                    <li>Guided setup of classes, sections, and subjects</li>
+                    <li>Import existing student rosters from spreadsheets</li>
+                    <li>Print smart ID cards &amp; exam admit cards in minutes</li>
+                </ul>
             </div>
         </div>
     </div>

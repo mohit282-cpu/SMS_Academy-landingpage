@@ -1,19 +1,18 @@
 @extends('layouts.landing')
 
 @section('content')
-<!-- FAQ -->
-<section class="section" id="faq">
+<section class="dn-room-dark section" id="faq">
     <div class="container">
         <div class="section-header">
-            <span class="section-tag">Clear Answers</span>
-            <h2>Questions schools usually ask <em>before</em> switching</h2>
+            <h1>The questions schools usually ask before getting started.</h1>
+            <p>Clear, honest answers—no call required.</p>
         </div>
 
         <div class="faq-list">
             @foreach ($faqs as $idx => $faq)
                 <div class="faq-item {{ $idx === 0 ? 'open' : '' }}">
                     <button type="button" class="faq-q">
-                        <span>{{ $faq->question }}</span>
+                        <span><span class="faq-num">{{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>{{ $faq->question }}</span>
                         <span>+</span>
                     </button>
                     <div class="faq-a">{{ $faq->answer }}</div>

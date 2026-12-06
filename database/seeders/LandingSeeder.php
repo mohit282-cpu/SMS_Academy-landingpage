@@ -6,9 +6,7 @@ use App\Models\Faq;
 use App\Models\FeatureModule;
 use App\Models\PricingPlan;
 use App\Models\Testimonial;
-use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class LandingSeeder extends Seeder
 {
@@ -18,7 +16,6 @@ class LandingSeeder extends Seeder
         $this->seedPricing();
         $this->seedTestimonials();
         $this->seedFaqs();
-        $this->seedAdminUser();
     }
 
     private function seedFeatures(): void
@@ -27,62 +24,62 @@ class LandingSeeder extends Seeder
             [
                 'slug' => 'academic-lifecycle',
                 'category' => 'Academic',
-                'title' => 'Student Lifecycle & Bulk Promotions',
-                'subtitle' => 'From Admission Inquiry to Alumni Archive',
-                'description' => 'Manage multi-term sessions with automated ADM_No generation, class/section rosters, sibling-linked parent portals, and end-of-year class promotion or graduation rollovers.',
+                'title' => 'Admissions & Student Records',
+                'subtitle' => 'From first inquiry to graduation',
+                'description' => 'Keep every student profile, admission number, class/section roster, and sibling-linked parent login in one place—and promote entire classes at year-end.',
                 'highlights' => [
-                    'Configurable ADM_No admission numbering & dual BS/AD DOB',
-                    'Unified parent portal linking multiple siblings',
-                    'One-click bulk promotion, retention, or alumni archive',
-                    'Homework, daily diary, lesson plans & e-learning quizzes',
+                    'Automatic admission numbers & BS/AD birth dates',
+                    'Multiple siblings linked under one parent account',
+                    'One-click year-end class promotion & alumni archive',
+                    'Homework, daily diary & class lesson plans',
                 ],
                 'icon' => 'academic',
-                'badge' => 'Core Engine',
+                'badge' => 'Admissions',
                 'sort_order' => 1,
             ],
             [
                 'slug' => 'exams-cdc-grading',
                 'category' => 'Academic',
-                'title' => 'Exams, Continuous Assessment & CDC Grading',
-                'subtitle' => '4.0 GPA, CDC Letter Grades & Scratch PINs',
-                'description' => 'Run 1st CA, Mid-Term, 2nd CA, and Final Examinations with spreadsheet-speed batch mark entry, broadsheet tabulation, and watermarked PDF marksheets.',
+                'title' => 'Exams, Grading & Report Cards',
+                'subtitle' => '4.0 GPA, CDC Grades & Scratch PINs',
+                'description' => 'Run term assessments and final exams with fast mark entry, class-wide broadsheets, and printable report cards protected by student Scratch PINs.',
                 'highlights' => [
-                    'Nepal CDC letter grading (A+ to E) & 4.0 GPA scales',
-                    'Class-wide broadsheet tabulation for faculty moderation',
-                    'Marksheet Scratch-Card PIN verification for parents',
-                    'Exam routine builder & printable admit cards',
+                    'Nepal CDC letter grading (A+ to E) & 4.0 GPA',
+                    'Class-wide broadsheet tables for teacher review',
+                    'Scratch-Card PINs so only parents view results',
+                    'Exam routines & printable hall admit cards',
                 ],
                 'icon' => 'exams',
-                'badge' => 'CDC Compliant',
+                'badge' => 'CDC Ready',
                 'sort_order' => 2,
             ],
             [
                 'slug' => 'idempotent-billing',
                 'category' => 'Finance',
-                'title' => 'Idempotent Fee Billing & Financial Ledger',
-                'subtitle' => 'MySQL InnoDB Row-Level Transaction Locks',
-                'description' => 'Eliminate duplicate billing and race conditions. Generate term or monthly invoices in NPR, track partial payments, and issue dual-dated thermal or A4 PDF receipts.',
+                'title' => 'Fee Counter & Payment Receipts',
+                'subtitle' => 'Clear NPR billing with zero duplicate entries',
+                'description' => 'Set up tuition, bus, and hostel fees by class, issue monthly invoices in NPR, track partial payments, and print dual-dated BS/AD receipts.',
                 'highlights' => [
-                    'MySQL lockForUpdate() + client idempotency keys',
-                    'Partial payments, concessions & reversal audit trail',
-                    'Dual-dated (BS & AD) watermarked PDF receipts',
-                    'Integrated general ledger, payroll & payslip generation',
+                    'Built-in guard prevents accidental double-charging',
+                    'Partial payments, fee waivers & clear balances',
+                    'Printable dual-dated (BS & AD) PDF receipts',
+                    'Staff salary payroll & monthly payslips',
                 ],
                 'icon' => 'finance',
-                'badge' => 'InnoDB Lock',
+                'badge' => 'Accounts',
                 'sort_order' => 3,
             ],
             [
                 'slug' => 'nepal-localization',
                 'category' => 'Localization',
-                'title' => 'Dual BS/AD Calendar & Nepal Governance',
+                'title' => 'Dual BS/AD Calendar & Nepal Addresses',
                 'subtitle' => '7 Provinces • 77 Districts • 753 Palikas',
-                'description' => 'Built natively for Nepali institutions with algorithmic Bikram Sambat ↔ Gregorian conversion, cascading Palika/Ward addressing, and IEMIS/SEE data export.',
+                'description' => 'Built specifically for Nepali schools with automatic Bikram Sambat & English date sync, full Palika/Ward addresses, and IEMIS/SEE readiness.',
                 'highlights' => [
-                    'Real-time Bikram Sambat (BS) & AD datepicker & FullCalendar',
-                    'Pre-seeded 7 Provinces, 77 Districts & 753 Local Levels',
-                    'Bilingual English & Devanagari certificate support',
-                    'Nepal IEMIS profile, curriculum & SEE candidate JSON export',
+                    'Nepali (BS) & English (AD) datepicker everywhere',
+                    'All 7 Provinces, 77 Districts & 753 Palikas included',
+                    'Bilingual English & Devanagari certificates',
+                    'Nepal IEMIS school profile & SEE candidate lists',
                 ],
                 'icon' => 'calendar',
                 'badge' => 'Dual BS / AD',
@@ -91,33 +88,33 @@ class LandingSeeder extends Seeder
             [
                 'slug' => 'library-campus-ops',
                 'category' => 'Operations',
-                'title' => 'Library, Transport, Hostel & Campus Ops',
-                'subtitle' => 'Unified Physical Campus Administration',
-                'description' => 'Track ISBN book inventory with online reservations and automated daily overdue fines, alongside bus route attendance, hostel beds, visitor logs, and canteen records.',
+                'title' => 'Library, Transport & Hostel',
+                'subtitle' => 'Everyday campus operations together',
+                'description' => 'Manage library book loans and automatic overdue fines, school bus routes, hostel room beds, canteen logs, and front-gate visitor records.',
                 'highlights' => [
-                    'ISBN book registry, online requests & automatic overdue fines',
-                    'Bus route assignment & daily transport attendance',
-                    'Hostel dormitory room/bed allocation & lunch logs',
-                    'Visitor gate pass check-in/out & inventory tracking',
+                    'Book catalog, online requests & overdue fines',
+                    'School bus routes & daily transport attendance',
+                    'Hostel room & bed allocation with lunch logs',
+                    'Gate visitor check-in/out & campus inventory',
                 ],
                 'icon' => 'library',
-                'badge' => 'Full Campus',
+                'badge' => 'Campus Ops',
                 'sort_order' => 5,
             ],
             [
                 'slug' => 'security-pwa-push',
-                'category' => 'Security & PWA',
-                'title' => 'Enterprise RBAC, Audit Trail & Offline PWA',
-                'subtitle' => '7 Isolated Roles & VAPID Web Push',
-                'description' => 'Strict 7-role authorization gates, anti-SSRF Web Push validation, private no-store cache headers, and an installable Progressive Web App with a mobile touch dock.',
+                'category' => 'Mobile & Access',
+                'title' => '7 School Roles & Mobile App Experience',
+                'subtitle' => 'Private boundaries & instant phone alerts',
+                'description' => 'Every person sees only their own work—from Principal to Parent—with an installable mobile app experience and instant school notice alerts.',
                 'highlights' => [
-                    '7 isolated roles from Super Admin to Student & Parent',
-                    'Anti-SSRF PushEndpointValidator & RFC8292 VAPID push',
-                    'Installable PWA with offline service worker & 44px touch dock',
-                    'Zero-demo clean installer via php artisan sms:install',
+                    '7 separate portals from Principal to Parent',
+                    'Sensitive student & fee pages stay private on shared PCs',
+                    'Installable on phones & tablets with no app store needed',
+                    'Starts completely clean with zero leftover test data',
                 ],
                 'icon' => 'security',
-                'badge' => 'PWA + RBAC',
+                'badge' => '7 Portals',
                 'sort_order' => 6,
             ],
         ];
@@ -135,37 +132,37 @@ class LandingSeeder extends Seeder
         $plans = [
             [
                 'slug' => 'community-self-hosted',
-                'name' => 'Self-Hosted Core',
-                'tagline' => 'Open-source MIT foundation for tech-enabled schools',
+                'name' => 'Self-Hosted School Edition',
+                'tagline' => 'Free open-source edition for schools with their own IT team',
                 'monthly_npr' => 0,
                 'annual_npr' => 0,
                 'student_limit' => 'Unlimited Students',
-                'billing_note' => 'MIT Licensed • Deploy on your own LAMP/LEMP server',
+                'billing_note' => 'Install on your own school server or cloud',
                 'features' => [
-                    'Full Laravel 8 + PHP 8.2 + MySQL 8.0 codebase',
-                    '7-Role RBAC & php artisan sms:install clean setup',
-                    'Dual BS/AD Calendar & 753 Palika cascade',
-                    'Idempotent Fee Ledger & PDF Receipts',
-                    'PWA Offline Shell & VAPID Web Push',
+                    'All 7 portals (Principal, Admin, Teacher, Accountant, Librarian, Student, Parent)',
+                    'Dual BS/AD calendar & all 753 Nepal Palikas',
+                    'Fee billing, dual-dated PDF receipts & payroll',
+                    'Exams, CDC grading, marksheets & library loans',
+                    'Installable mobile app & notice alerts',
                 ],
                 'is_popular' => false,
-                'cta_label' => 'Clone on GitHub',
+                'cta_label' => 'View Source on GitHub',
                 'sort_order' => 1,
             ],
             [
                 'slug' => 'institution-managed',
-                'name' => 'Institution Managed',
-                'tagline' => 'Turnkey cloud hosting, backups & priority onboarding',
+                'name' => 'School Managed Cloud',
+                'tagline' => 'We handle hosting, daily backups, SSL & staff onboarding',
                 'monthly_npr' => 6500,
                 'annual_npr' => 5200,
                 'student_limit' => 'Up to 1,500 Students',
-                'billing_note' => 'Billed annually in NPR • Includes SSL & daily MySQL snapshots',
+                'billing_note' => 'Billed annually in NPR • Includes daily automatic backups',
                 'features' => [
-                    'Everything in Self-Hosted Core',
-                    'Managed NVMe cloud hosting + automated daily backups',
-                    'Custom school domain, crest & bilingual marksheet templates',
-                    'Dedicated data migration from Excel / legacy software',
-                    'Priority phone & WhatsApp support for staff',
+                    'Everything in Self-Hosted School Edition',
+                    'Fast cloud hosting with automatic daily backups',
+                    'Your school domain, logo & custom report card header',
+                    'Guided import of your existing Excel student lists',
+                    'Priority phone & WhatsApp support for your staff',
                 ],
                 'is_popular' => true,
                 'cta_label' => 'Book Managed Demo',
@@ -173,21 +170,21 @@ class LandingSeeder extends Seeder
             ],
             [
                 'slug' => 'multi-campus-enterprise',
-                'name' => 'Multi-Campus Enterprise',
-                'tagline' => 'Dedicated infrastructure for school networks & colleges',
+                'name' => 'Multi-Campus Network',
+                'tagline' => 'Dedicated setup for large schools & multi-branch colleges',
                 'monthly_npr' => 14500,
                 'annual_npr' => 11900,
                 'student_limit' => 'Unlimited Campuses & Students',
-                'billing_note' => 'Custom SLA • Dedicated MySQL InnoDB cluster',
+                'billing_note' => 'Dedicated server & priority support',
                 'features' => [
-                    'Isolated dedicated server & database cluster',
-                    'Centralized audit log streaming & custom IEMIS exports',
-                    'Custom payment gateway & SMS provider integrations',
-                    'On-site faculty & accountant training workshops',
-                    '24/7 SLA with dedicated solutions engineer',
+                    'Dedicated private server for your school group',
+                    'Central oversight & custom IEMIS / SEE reports',
+                    'Custom SMS & online payment gateway setup',
+                    'On-site training for teachers & accounts staff',
+                    'Dedicated support engineer for your team',
                 ],
                 'is_popular' => false,
-                'cta_label' => 'Contact Sales',
+                'cta_label' => 'Talk to Our Team',
                 'sort_order' => 3,
             ],
         ];
@@ -201,30 +198,30 @@ class LandingSeeder extends Seeder
     {
         $items = [
             [
-                'quote' => 'Switching from spreadsheets to SMS Academy cut our term billing reconciliation from four days to twenty minutes. The MySQL row-level locking completely stopped duplicate receipt issues.',
+                'quote' => 'Moving from spreadsheets to SMS Academy cut our term fee reconciliation from four days to twenty minutes, and stopped duplicate receipt mistakes.',
                 'author_name' => 'Ramesh Adhikari',
                 'author_role' => 'Principal',
                 'school_name' => 'Apex Model Secondary School',
                 'location' => 'Birendranagar, Karnali Province',
-                'metric_badge' => '1,450+ Students',
+                'metric_badge' => 'Fee Counter',
                 'sort_order' => 1,
             ],
             [
-                'quote' => 'Having Bikram Sambat and Gregorian dates synchronized across admissions, attendance, and exam broadsheets saved our academic office countless hours every single term.',
+                'quote' => 'Having Bikram Sambat and English dates together across admissions, daily attendance, and exam broadsheets saves our academic office hours every week.',
                 'author_name' => 'Sunita Shrestha',
                 'author_role' => 'Academic Coordinator',
                 'school_name' => 'Himalayan Valley Academy',
                 'location' => 'Lalitpur, Bagmati Province',
-                'metric_badge' => 'Dual BS/AD Native',
+                'metric_badge' => 'Dual BS/AD',
                 'sort_order' => 2,
             ],
             [
-                'quote' => 'Parents love checking marksheets with scratch-card PINs and receiving instant PWA push notifications on their phones without installing a heavy app from an app store.',
+                'quote' => 'Parents love checking report cards with scratch-card PINs and getting instant school notices right on their phones without installing a heavy app.',
                 'author_name' => 'Bikash Gurung',
-                'author_role' => 'IT & Operations Lead',
+                'author_role' => 'School Operations Lead',
                 'school_name' => 'Gandaki Public Boarding School',
                 'location' => 'Pokhara, Gandaki Province',
-                'metric_badge' => '98% Parent Adoption',
+                'metric_badge' => 'Parent Portal',
                 'sort_order' => 3,
             ],
         ];
@@ -241,33 +238,33 @@ class LandingSeeder extends Seeder
     {
         $faqs = [
             [
-                'question' => 'What technology stack powers SMS Academy?',
-                'answer' => 'SMS Academy is built on PHP 8.2+ (strict typing), Laravel MVC, and MySQL 8.0 / MariaDB with ACID InnoDB transactions. It uses Blade templates, DomPDF for watermarked receipts/marksheets, and native Web Push (RFC 8292) for PWA notifications.',
-                'category' => 'Architecture',
+                'question' => 'Does it work with Nepali Bikram Sambat (BS) and English (AD) dates?',
+                'answer' => 'Yes. Every admission, daily attendance register, holiday calendar, exam schedule, and fee receipt supports both Bikram Sambat (BS) and English (AD) dates automatically.',
+                'category' => 'Localization',
                 'sort_order' => 1,
             ],
             [
-                'question' => 'How does the Bikram Sambat (BS) dual-calendar engine work?',
-                'answer' => 'An algorithmic converter translates dates between Bikram Sambat (BS) and Gregorian (AD) across admissions, attendance, fee due dates, holidays, and official PDF receipts—supporting both English and Devanagari labels.',
-                'category' => 'Localization',
+                'question' => 'How does it prevent duplicate fee payments or receipt mistakes?',
+                'answer' => 'When your accountant records a payment, the system locks that invoice during saving so accidental double-clicks or two tabs open at once can never charge a student twice.',
+                'category' => 'Finance',
                 'sort_order' => 2,
             ],
             [
-                'question' => 'How are fee payments protected against double-charging?',
-                'answer' => 'Every payment endpoint opens a MySQL InnoDB transaction with row-level locking (lockForUpdate) and validates a client idempotency key, returning a 409 Conflict or cached receipt if a duplicate submission occurs.',
-                'category' => 'Finance',
+                'question' => 'Can teachers, parents, and students use it on their phones?',
+                'answer' => 'Yes. It adapts to mobile screens with a dedicated mobile navigation bar, and can be pinned to any Android or iPhone home screen without needing the Play Store or App Store.',
+                'category' => 'Mobile',
                 'sort_order' => 3,
             ],
             [
-                'question' => 'Can we deploy SMS Academy with zero demo data for a new school?',
-                'answer' => 'Yes. Running php artisan sms:install validates your MySQL connection, applies migrations, seeds only official Nepal reference data (7 Provinces, 77 Districts, 753 Palikas), and interactively provisions your Super Admin account.',
-                'category' => 'Deployment',
+                'question' => 'When our school starts, will there be fake test students inside?',
+                'answer' => 'No. Every new school setup starts completely clean with your own school name, logo, active BS session, and administrator login—zero sample students or dummy fee records.',
+                'category' => 'Onboarding',
                 'sort_order' => 4,
             ],
             [
-                'question' => 'Does it work on mobile devices without Play Store or App Store downloads?',
-                'answer' => 'Yes. SMS Academy ships as an installable Progressive Web App (PWA) with an offline service worker, a 44px WCAG-compliant mobile bottom touch dock, and VAPID Web Push notifications.',
-                'category' => 'PWA & Mobile',
+                'question' => 'Can we control what teachers, accountants, and parents are allowed to see?',
+                'answer' => 'Yes. Each of the 7 school roles has its own boundary: teachers only see their assigned classes, parents only see their own children, and fee records stay within the accounts desk.',
+                'category' => 'Access',
                 'sort_order' => 5,
             ],
         ];
@@ -275,16 +272,5 @@ class LandingSeeder extends Seeder
         foreach ($faqs as $faq) {
             Faq::updateOrCreate(['question' => $faq['question']], $faq);
         }
-    }
-
-    private function seedAdminUser(): void
-    {
-        User::updateOrCreate(
-            ['email' => 'admin@smsacademy.edu.np'],
-            [
-                'name' => 'Super Admin',
-                'password' => Hash::make('admin123'),
-            ]
-        );
     }
 }

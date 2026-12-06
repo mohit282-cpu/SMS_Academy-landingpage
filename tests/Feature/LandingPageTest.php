@@ -20,8 +20,8 @@ class LandingPageTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('SMS Academy');
-        $response->assertSee('Student Lifecycle & Bulk Promotions');
-        $response->assertSee('Institution Managed');
+        $response->assertSee('Admissions & Student Records');
+        $response->assertSee('School Managed Cloud');
         $response->assertSee('Apex Model Secondary School');
     }
 
