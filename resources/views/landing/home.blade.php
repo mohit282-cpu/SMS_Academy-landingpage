@@ -7,7 +7,7 @@
         <div class="dn-hero-stagger">
             <div class="dn-eyebrow">
                 @include('partials.icon', ['type' => 'calendar', 'size' => '0.95rem', 'color' => '#B84323'])
-                <span>Built for Nepali Schools · Dual BS &amp; AD</span>
+                <span id="hero-greeting">Built for Nepali Schools · Dual BS &amp; AD</span>
             </div>
             <h1>
                 Run your whole school without chasing
@@ -282,6 +282,58 @@
     </div>
 </section>
 
+<!-- SECTION 3B: HUMANIZE DETAIL — BUILT FOR EVERY PERSON ON CAMPUS -->
+<section class="section" id="people">
+    <div class="container dn-reveal">
+        <div class="section-header">
+            <h2>Software that respects the people who run your school.</h2>
+            <p>Technology shouldn’t add extra clicks to a busy morning. Here is what a calmer school day looks like for every person on campus.</p>
+        </div>
+
+        <div class="human-moments-grid">
+            <article class="human-moment-card liquid-glass-card">
+                <div class="human-moment-icon">
+                    @include('partials.icon', ['type' => 'academic', 'size' => '1.35rem', 'color' => '#A93B1D'])
+                </div>
+                <div>
+                    <h3>For the Principal</h3>
+                    <p>Start your morning knowing every class has a teacher, daily attendance is already in, and you don’t have to chase three offices for a single student update.</p>
+                </div>
+            </article>
+
+            <article class="human-moment-card liquid-glass-card">
+                <div class="human-moment-icon">
+                    @include('partials.icon', ['type' => 'exams', 'size' => '1.35rem', 'color' => '#19543E'])
+                </div>
+                <div>
+                    <h3>For Teachers</h3>
+                    <p>Take classroom roll call in thirty seconds on your phone, enter term marks without fighting spreadsheet formulas, and head home on time.</p>
+                </div>
+            </article>
+
+            <article class="human-moment-card liquid-glass-card">
+                <div class="human-moment-icon">
+                    @include('partials.icon', ['type' => 'finance', 'size' => '1.35rem', 'color' => '#A93B1D'])
+                </div>
+                <div>
+                    <h3>For the Accounts Desk</h3>
+                    <p>Print a clear receipt in both Nepali and English dates with one click—knowing the system won’t ever double-charge a family even on a busy fee day.</p>
+                </div>
+            </article>
+
+            <article class="human-moment-card liquid-glass-card">
+                <div class="human-moment-icon">
+                    @include('partials.icon', ['type' => 'users', 'size' => '1.35rem', 'color' => '#1D4B7A'])
+                </div>
+                <div>
+                    <h3>For Parents &amp; Families</h3>
+                    <p>Check all of your children’s attendance, fee balance, and report cards from one simple login—with gentle phone alerts whenever something important happens.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
 <!-- SECTION 4: FEATURE MODULES FROM DATABASE -->
 <section class="section" id="features">
     <div class="container dn-reveal">
@@ -390,6 +442,33 @@
     </div>
 </section>
 
+<!-- SECTION 5B: REAL SCHOOL VOICES -->
+<section class="section" id="stories">
+    <div class="container dn-reveal">
+        <div class="section-header">
+            <h2>Heard from principals and coordinators using it every day.</h2>
+            <p>Real stories from school teams who traded late-night spreadsheet checks for calmer evenings.</p>
+        </div>
+
+        <div class="testimonial-grid">
+            @foreach ($testimonials as $item)
+                <article class="testimonial-card liquid-glass-card">
+                    <blockquote>“{{ $item->quote }}”</blockquote>
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <div style="width:42px; height:42px; border-radius:50%; background:var(--dn-brand-wash); color:var(--dn-brand-ink); display:grid; place-items:center; font-weight:700; font-size:0.9rem; flex-shrink:0;">
+                            {{ collect(explode(' ', $item->author_name))->map(fn($w) => strtoupper(substr($w, 0, 1)))->take(2)->join('') }}
+                        </div>
+                        <div>
+                            <strong style="display:block; font-size:0.95rem;">{{ $item->author_name }}</strong>
+                            <span style="font-size:0.82rem; color: var(--dn-muted);">{{ $item->author_role }}, {{ $item->school_name }}</span>
+                        </div>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+
 <!-- SECTION 6: PRICING / DEPLOYMENT -->
 <section class="section" id="pricing">
     <div class="container dn-reveal">
@@ -484,9 +563,13 @@
         </div>
 
         <div class="demo-form-card liquid-glass-card">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px; flex-wrap:wrap;">
                 <h3 style="margin: 0; font-family:var(--font-display); font-size:1.45rem;">Let’s walk through it together</h3>
-                <span id="draft-status" style="font-size:0.76rem; color:var(--dn-muted); display:none;">Saved just now</span>
+                <span class="draft-actions" id="draft-actions" style="display:none;">
+                    <span id="draft-status">Saved just now</span>
+                    <button type="button" class="draft-btn" id="draft-clear-btn">Clear</button>
+                    <button type="button" class="draft-btn" id="draft-undo-btn" style="display:none;">Undo</button>
+                </span>
             </div>
             <p style="margin: 0 0 18px; font-size: 0.88rem; color: var(--dn-muted);">No sales pressure—we’ll prepare a friendly walkthrough for your team.</p>
 
@@ -688,36 +771,70 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const demoForm = document.getElementById('demo-request-form');
     const demoFeedback = document.getElementById('demo-ajax-feedback');
+    const draftActions = document.getElementById('draft-actions');
     const draftStatus = document.getElementById('draft-status');
+    const draftClearBtn = document.getElementById('draft-clear-btn');
+    const draftUndoBtn = document.getElementById('draft-undo-btn');
     const DRAFT_KEY = 'sms_academy_demo_draft';
+    let lastClearedDraft = null;
 
     if (demoForm) {
+        const fields = ['full_name', 'email', 'phone', 'school_name', 'province', 'student_count_range', 'interested_plan', 'message'];
         try {
             const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
             Object.entries(saved).forEach(([name, val]) => {
                 const field = demoForm.elements.namedItem(name);
                 if (field && !field.value && val) field.value = val;
             });
-            if (Object.keys(saved).length && draftStatus) {
-                draftStatus.style.display = 'inline';
+            if (Object.keys(saved).length && draftActions) {
+                draftActions.style.display = 'inline-flex';
                 draftStatus.textContent = 'Draft restored';
             }
         } catch {}
 
         demoForm.addEventListener('input', () => {
             const data = {};
-            ['full_name', 'email', 'phone', 'school_name', 'province', 'student_count_range', 'interested_plan', 'message'].forEach(k => {
+            fields.forEach(k => {
                 const el = demoForm.elements.namedItem(k);
                 if (el && el.value) data[k] = el.value;
             });
             try {
                 localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
-                if (draftStatus) {
-                    draftStatus.style.display = 'inline';
+                if (draftActions) {
+                    draftActions.style.display = 'inline-flex';
                     draftStatus.textContent = 'Saved just now';
+                    if (draftClearBtn) draftClearBtn.style.display = 'inline';
+                    if (draftUndoBtn) draftUndoBtn.style.display = 'none';
                 }
             } catch {}
         });
+
+        if (draftClearBtn && draftUndoBtn) {
+            draftClearBtn.addEventListener('click', () => {
+                lastClearedDraft = {};
+                fields.forEach(k => {
+                    const el = demoForm.elements.namedItem(k);
+                    if (el && el.value) lastClearedDraft[k] = el.value;
+                    if (el && el.tagName !== 'SELECT') el.value = '';
+                });
+                localStorage.removeItem(DRAFT_KEY);
+                draftStatus.textContent = 'Draft cleared';
+                draftClearBtn.style.display = 'none';
+                draftUndoBtn.style.display = 'inline';
+            });
+
+            draftUndoBtn.addEventListener('click', () => {
+                if (!lastClearedDraft) return;
+                Object.entries(lastClearedDraft).forEach(([k, v]) => {
+                    const el = demoForm.elements.namedItem(k);
+                    if (el) el.value = v;
+                });
+                localStorage.setItem(DRAFT_KEY, JSON.stringify(lastClearedDraft));
+                draftStatus.textContent = 'Draft restored';
+                draftUndoBtn.style.display = 'none';
+                draftClearBtn.style.display = 'inline';
+            });
+        }
 
         demoForm.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -740,7 +857,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     demoFeedback.textContent = `Got it! We'll be in touch soon. (Ref: ${json.reference_id})`;
                     demoForm.reset();
                     localStorage.removeItem(DRAFT_KEY);
-                    if (draftStatus) draftStatus.style.display = 'none';
+                    if (draftActions) draftActions.style.display = 'none';
                 } else {
                     demoFeedback.className = 'alert alert-error';
                     demoFeedback.textContent = json.message || "Hmm, one of the fields didn't look quite right. Could you double-check and try again?";
