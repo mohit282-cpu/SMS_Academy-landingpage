@@ -22,9 +22,6 @@
                         <div class="module-icon">
                             @include('partials.icon', ['type' => $module->icon, 'size' => '1.35rem', 'color' => '#A93B1D'])
                         </div>
-                        @if($module->badge)
-                            <span class="module-badge">{{ $module->badge }}</span>
-                        @endif
                     </div>
                     <h3>{{ $module->title }}</h3>
                     <div class="module-sub">{{ $module->subtitle }}</div>

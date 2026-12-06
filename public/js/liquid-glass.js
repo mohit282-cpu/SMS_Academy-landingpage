@@ -179,8 +179,18 @@
         trackPointer(e.clientX, e.clientY);
       }, { passive: true });
       containerEl.addEventListener('pointermove', (e) => {
-        if (scrubbing) trackPointer(e.clientX, e.clientY);
+        if (reducedMotion()) return;
+        if (scrubbing || e.pointerType === 'mouse') {
+          containerEl.classList.add('is-glass-interacting');
+          trackPointer(e.clientX, e.clientY);
+        }
       }, { passive: true });
+      containerEl.addEventListener('pointerleave', () => {
+        if (!scrubbing) {
+          containerEl.classList.remove('is-glass-interacting');
+          settleToActive();
+        }
+      });
       const endScrub = () => {
         if (!scrubbing) return;
         scrubbing = false;
@@ -197,14 +207,14 @@
 
   function initCardSpecularTracking() {
     if (reducedMotion()) return;
-    document.querySelectorAll('.liquid-glass-card').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
+    document.querySelectorAll('.liquid-glass-card, .btn, .filter-btn').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
         if (r.width <= 0 || r.height <= 0) return;
         const gx = ((e.clientX - r.left) / r.width) * 100;
         const gy = ((e.clientY - r.top) / r.height) * 100;
-        card.style.setProperty('--lg-gx', gx.toFixed(1) + '%');
-        card.style.setProperty('--lg-gy', gy.toFixed(1) + '%');
+        el.style.setProperty('--lg-gx', gx.toFixed(1) + '%');
+        el.style.setProperty('--lg-gy', gy.toFixed(1) + '%');
       }, { passive: true });
     });
   }

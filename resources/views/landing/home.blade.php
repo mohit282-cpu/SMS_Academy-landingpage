@@ -121,27 +121,27 @@
         <!-- 5-Stage School Year Lifecycle -->
         <div class="lifecycle-grid">
             <div class="lifecycle-step liquid-glass-card">
-                <span class="lifecycle-num">STEP 01</span>
+                <span class="lifecycle-num">01</span>
                 <h3>Admission &amp; Parent Link</h3>
                 <p>Register students with BS/AD birth dates, assign an admission number, and link siblings to one parent login.</p>
             </div>
             <div class="lifecycle-step liquid-glass-card">
-                <span class="lifecycle-num">STEP 02</span>
+                <span class="lifecycle-num">02</span>
                 <h3>Daily Attendance &amp; Classes</h3>
                 <p>Teachers mark classroom roll call in seconds, share homework &amp; notes, and follow conflict-free timetables.</p>
             </div>
             <div class="lifecycle-step liquid-glass-card">
-                <span class="lifecycle-num">STEP 03</span>
+                <span class="lifecycle-num">03</span>
                 <h3>Exams &amp; Marksheets</h3>
                 <p>Enter term marks in a clean grid, review class broadsheets, and issue PIN-protected PDF report cards.</p>
             </div>
             <div class="lifecycle-step liquid-glass-card">
-                <span class="lifecycle-num">STEP 04</span>
+                <span class="lifecycle-num">04</span>
                 <h3>Fee Counter &amp; Library</h3>
                 <p>Collect tuition, bus, and hostel fees in NPR with zero double-charging, and track library books &amp; fines.</p>
             </div>
             <div class="lifecycle-step liquid-glass-card">
-                <span class="lifecycle-num">STEP 05</span>
+                <span class="lifecycle-num">05</span>
                 <h3>Promotion &amp; Alumni</h3>
                 <p>Move passing classes up to the next academic year in bulk and keep graduated student records safely archived.</p>
             </div>
@@ -304,9 +304,6 @@
                         <div class="module-icon">
                             @include('partials.icon', ['type' => $module->icon, 'size' => '1.35rem', 'color' => '#A93B1D'])
                         </div>
-                        @if($module->badge)
-                            <span class="module-badge">{{ $module->badge }}</span>
-                        @endif
                     </div>
                     <h3>{{ $module->title }}</h3>
                     <div class="module-sub">{{ $module->subtitle }}</div>

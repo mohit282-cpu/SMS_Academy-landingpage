@@ -70,9 +70,6 @@
         </nav>
 
         <div class="nav-actions">
-            <a href="{{ route('landing.leads') }}" class="btn btn-outline">
-                Inquiries ({{ $demoCount ?? 0 }})
-            </a>
             <a href="{{ route('landing.demo') }}" class="btn btn-brand">Book a Demo</a>
         </div>
     </div>
@@ -141,9 +138,9 @@
                 @include('partials.icon', ['type' => 'users', 'size' => '1.15rem', 'color' => '#1E5F63'])
                 <span>School Stories</span>
             </a>
-            <a href="{{ route('landing.leads') }}" class="sms-glass-sheet-link">
-                @include('partials.icon', ['type' => 'exams', 'size' => '1.15rem', 'color' => '#B84323'])
-                <span>Inquiries Console</span>
+            <a href="{{ route('landing.features') }}" class="sms-glass-sheet-link">
+                @include('partials.icon', ['type' => 'grid', 'size' => '1.15rem', 'color' => '#B84323'])
+                <span>All Features</span>
             </a>
             <a href="{{ route('landing.demo') }}" class="sms-glass-sheet-link">
                 @include('partials.icon', ['type' => 'calendar', 'size' => '1.15rem', 'color' => '#1E5F63'])
@@ -182,7 +179,6 @@
                     <li><a href="{{ route('landing.testimonials') }}">School Stories</a></li>
                     <li><a href="{{ route('landing.faq') }}">Common Questions</a></li>
                     <li><a href="{{ route('landing.demo') }}">Book a Free Demo</a></li>
-                    <li><a href="{{ route('landing.leads') }}">Inquiries Console</a></li>
                 </ul>
             </div>
 
