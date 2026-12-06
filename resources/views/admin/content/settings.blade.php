@@ -5,17 +5,12 @@
 @section('content')
 <div class="admin-head">
     <div>
+        <span class="section-tag">Full Site Control</span>
         <h1>Landing Page &amp; Section Settings</h1>
-        <p style="color:var(--ink-500); margin-top:4px;">Control brand copy, hero text, section headings, marquee items, and section visibility across the public landing page.</p>
+        <p style="color:var(--dn-muted); margin:6px 0 0;">Control brand copy, hero text, section headings, marquee items, and section visibility across the public landing page.</p>
     </div>
     <a href="{{ route('landing.home') }}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Preview Live Page ↗</a>
 </div>
-
-@if(session('saved'))
-    <div style="background:rgba(16,185,129,0.12); color:#065f46; border:1px solid rgba(16,185,129,0.3); padding:12px 16px; border-radius:12px; margin-bottom:20px; font-weight:600;">
-        {{ session('saved') }}
-    </div>
-@endif
 
 <form action="{{ route('admin.content.settings.update') }}" method="POST">
     @csrf

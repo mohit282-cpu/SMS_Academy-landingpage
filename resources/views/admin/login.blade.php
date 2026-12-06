@@ -10,6 +10,30 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/landing.css') }}">
     <style>
+        :root {
+            --forest-800: var(--dn-navy);
+            --bg-cream: var(--bg-canvas);
+            --ink-900: var(--dn-ink);
+            --ink-700: var(--dn-ink-2);
+            --ink-500: var(--dn-muted);
+            --border-warm: var(--dn-line);
+            --border-strong: rgba(35, 32, 28, 0.22);
+            --terracotta: var(--dn-brand);
+            --terracotta-soft: rgba(184, 67, 35, 0.14);
+            --surface: rgba(255, 253, 249, 0.90);
+            --font-serif: var(--font-display);
+            --shadow-card: 0 24px 54px rgba(28, 56, 59, 0.12);
+        }
+        .btn-primary {
+            background: var(--dn-brand);
+            color: #FAF8F4;
+            border: 1px solid rgba(155, 54, 27, 0.45);
+            box-shadow: 0 8px 20px rgba(184, 67, 35, 0.22);
+        }
+        .btn-primary:hover {
+            background: var(--dn-brand-hover);
+            color: #FAF8F4;
+        }
         .auth-page {
             min-height: 100vh;
             display: flex;
