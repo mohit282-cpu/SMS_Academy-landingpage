@@ -177,14 +177,7 @@
                         <article class="module-card" data-category="{{ $module->category }}">
                             <div class="module-head">
                                 <div class="module-icon">
-                                    @switch($module->icon)
-                                        @case('academic') 🎓 @break
-                                        @case('exams') 📊 @break
-                                        @case('finance') 💳 @break
-                                        @case('calendar') 📅 @break
-                                        @case('library') 📚 @break
-                                        @default 🛡️
-                                    @endswitch
+                                    @include('partials.icon', ['type' => $module->icon, 'size' => '1.5rem', 'color' => '#6FD3E8'])
                                 </div>
                                 @if($module->badge)
                                     <span class="module-badge">{{ $module->badge }}</span>
