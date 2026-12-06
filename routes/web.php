@@ -37,6 +37,10 @@ Route::redirect('/leads', '/admin/leads')->name('landing.leads');
 /* Admin Content Portal (controls the full landing page)              */
 /* ------------------------------------------------------------------ */
 Route::prefix('/admin/content')->name('admin.content.')->group(function () {
+    /* Landing Page & Section Settings */
+    Route::get('/settings', [\App\Http\Controllers\Admin\ContentController::class, 'settingsEdit'])->name('settings.edit');
+    Route::put('/settings', [\App\Http\Controllers\Admin\ContentController::class, 'settingsUpdate'])->name('settings.update');
+
     /* Features */
     Route::get('/features', [\App\Http\Controllers\Admin\ContentController::class, 'featuresIndex'])->name('features.index');
     Route::get('/features/create', [\App\Http\Controllers\Admin\ContentController::class, 'featuresCreate'])->name('features.create');

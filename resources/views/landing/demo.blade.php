@@ -5,10 +5,10 @@
     <div class="container demo-grid">
         <div>
             <h1 style="font-family:var(--font-display); font-size: clamp(2rem, 3.4vw, 2.85rem); margin: 0 0 16px; line-height:1.12;">
-                See SMS Academy running with your own school’s timetable and fee structure.
+                {{ $site['demo_heading'] ?? 'See SMS Academy running with your own school’s timetable and fee structure.' }}
             </h1>
             <p style="color: var(--dn-ink-2); margin-bottom: 24px; font-size:1.02rem; max-width: 52ch;">
-                Share a few details about your school and we’ll set up a calm 20-minute walkthrough covering admissions, BS/AD attendance, exam report cards, and fee receipts.
+                {{ $site['demo_subheading'] ?? 'Share a few details about your school and we’ll set up a calm 20-minute walkthrough covering admissions, BS/AD attendance, exam report cards, and fee receipts.' }}
             </p>
             <ul class="module-list">
                 <li>Tailored to your classes, sections, and fee categories</li>
@@ -19,10 +19,10 @@
 
         <div class="demo-form-card liquid-glass-card">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px;">
-                <h2 style="margin: 0; font-family:var(--font-display); font-size:1.45rem;">Let’s walk through it together</h2>
+                <h2 style="margin: 0; font-family:var(--font-display); font-size:1.45rem;">{{ $site['demo_form_title'] ?? 'Let’s walk through it together' }}</h2>
                 <span id="draft-status" style="font-size:0.76rem; color:var(--dn-muted); display:none;">Saved just now</span>
             </div>
-            <p style="margin: 0 0 18px; font-size: 0.88rem; color: var(--dn-muted);">No sales pressure—just a helpful walkthrough for your team.</p>
+            <p style="margin: 0 0 18px; font-size: 0.88rem; color: var(--dn-muted);">{{ $site['demo_form_subtitle'] ?? 'No sales pressure—just a helpful walkthrough for your team.' }}</p>
 
             @if (session('demo_success'))
                 <div class="alert alert-success">{{ session('demo_success') }}</div>

@@ -7,41 +7,41 @@
         <div class="dn-hero-stagger">
             <div class="dn-eyebrow">
                 @include('partials.icon', ['type' => 'calendar', 'size' => '0.95rem', 'color' => '#B84323'])
-                <span id="hero-greeting">Built for Nepali Schools · Dual BS &amp; AD</span>
+                <span id="hero-greeting">{{ $site['hero_eyebrow'] ?? 'Built for Nepali Schools · Dual BS & AD' }}</span>
             </div>
             <h1>
-                Run your whole school without chasing
+                {{ $site['hero_title_prefix'] ?? 'Run your whole school without chasing' }}
                 <em class="hero-word-underline">
-                    spreadsheets.
+                    {{ $site['hero_title_highlight'] ?? 'spreadsheets.' }}
                     <svg viewBox="0 0 240 14" fill="none" style="position:absolute; left:0; bottom:-5px; width:100%; height:10px; pointer-events:none;" aria-hidden="true">
                         <path d="M3 10C65 3 165 2 237 9" stroke="#B84323" stroke-width="3.4" stroke-linecap="round"/>
                     </svg>
                 </em>
             </h1>
             <p class="hero-lead">
-                Admissions, daily attendance, fee billing, exam report cards, library loans, and parent updates stay connected in one place—so your staff never enters the same student details twice.
+                {{ $site['hero_subtitle'] ?? 'Admissions, daily attendance, fee billing, exam report cards, library loans, and parent updates stay connected in one place—so your staff never enters the same student details twice.' }}
             </p>
 
             <div class="hero-ctas">
                 <a href="{{ route('landing.demo') }}" class="btn btn-brand btn-lg">
-                    <span>Book a Free Demo</span>
+                    <span>{{ $site['hero_primary_cta'] ?? 'Book a Free Demo' }}</span>
                     @include('partials.icon', ['type' => 'arrow-right', 'size' => '1rem'])
                 </a>
-                <a href="#tour" class="btn btn-outline btn-lg">See Inside the Software</a>
+                <a href="#tour" class="btn btn-outline btn-lg">{{ $site['hero_secondary_cta'] ?? 'See Inside the Software' }}</a>
             </div>
 
             <div class="hero-meta">
                 <div>
-                    <div class="meta-val">7 Roles</div>
-                    <div class="meta-lbl">Principal, Staff, Parents &amp; Students</div>
+                    <div class="meta-val">{{ $site['hero_stat_1_val'] ?? '7 Roles' }}</div>
+                    <div class="meta-lbl">{{ $site['hero_stat_1_lbl'] ?? 'Principal, Staff, Parents & Students' }}</div>
                 </div>
                 <div>
-                    <div class="meta-val">BS &amp; AD</div>
-                    <div class="meta-lbl">Nepali &amp; English dates synced</div>
+                    <div class="meta-val">{{ $site['hero_stat_2_val'] ?? 'BS & AD' }}</div>
+                    <div class="meta-lbl">{{ $site['hero_stat_2_lbl'] ?? 'Nepali & English dates synced' }}</div>
                 </div>
                 <div>
-                    <div class="meta-val">753 Palikas</div>
-                    <div class="meta-lbl">Nepal provinces &amp; wards built in</div>
+                    <div class="meta-val">{{ $site['hero_stat_3_val'] ?? '753 Palikas' }}</div>
+                    <div class="meta-lbl">{{ $site['hero_stat_3_lbl'] ?? 'Nepal provinces & wards built in' }}</div>
                 </div>
             </div>
         </div>
@@ -66,30 +66,43 @@
     </div>
 </section>
 
+@if(($site['show_marquee'] ?? '1') === '1')
+@php
+    $marqueeLines = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $site['marquee_items'] ?? ''))));
+    if (empty($marqueeLines)) {
+        $marqueeLines = [
+            'One-Tap Daily Attendance (BS & AD)',
+            'Error-Free Fee Billing & Dual-Dated Receipts',
+            'CDC Letter Grading, 4.0 GPA & Marksheets',
+            'Sibling-Linked Parent Portal',
+            'Library Book Loans & Overdue Fines',
+            'Bus Routes, Hostel Beds & Visitor Logs',
+            '7 Provinces • 77 Districts • 753 Palikas',
+            'Installable Mobile App (No App Store Needed)',
+        ];
+    }
+@endphp
 <!-- INFINITE MARQUEE -->
 <div class="dn-roll" aria-label="Key School Workflows">
     <div class="dn-roll-track">
         @for ($i = 0; $i < 2; $i++)
             <div class="dn-roll-group" @if($i === 1) aria-hidden="true" @endif>
-                <span class="dn-roll-item"><span class="dn-roll-dot"></span>One-Tap Daily Attendance (BS &amp; AD)</span>
-                <span class="dn-roll-item"><span class="dn-roll-dot"></span>Error-Free Fee Billing &amp; Dual-Dated Receipts</span>
-                <span class="dn-roll-item"><span class="dn-roll-dot"></span>CDC Letter Grading, 4.0 GPA &amp; Marksheets</span>
-                <span class="dn-roll-item"><span class="dn-roll-dot"></span>Sibling-Linked Parent Portal</span>
-                <span class="dn-roll-item"><span class="dn-roll-dot"></span>Library Book Loans &amp; Overdue Fines</span>
-                <span class="dn-roll-item"><span class="dn-roll-dot"></span>Bus Routes, Hostel Beds &amp; Visitor Logs</span>
-                <span class="dn-roll-item"><span class="dn-roll-dot"></span>7 Provinces • 77 Districts • 753 Palikas</span>
-                <span class="dn-roll-item"><span class="dn-roll-dot"></span>Installable Mobile App (No App Store Needed)</span>
+                @foreach($marqueeLines as $line)
+                    <span class="dn-roll-item"><span class="dn-roll-dot"></span>{{ $line }}</span>
+                @endforeach
             </div>
         @endfor
     </div>
 </div>
+@endif
 
+@if(($site['show_tour_section'] ?? '1') === '1')
 <!-- SECTION 2: END-TO-END SCHOOL LIFECYCLE & BESPOKE WORKFLOW SVG -->
 <section class="section" id="tour">
     <div class="container dn-reveal">
         <div class="section-header">
-            <h2>From first admission to graduation—every school task connects automatically.</h2>
-            <p>When your front desk admits a student once, their class roster, attendance register, fee ledger, library card, and parent portal are ready right away.</p>
+            <h2>{{ $site['tour_heading'] ?? 'From first admission to graduation—every school task connects automatically.' }}</h2>
+            <p>{{ $site['tour_subheading'] ?? 'When your front desk admits a student once, their class roster, attendance register, fee ledger, library card, and parent portal are ready right away.' }}</p>
         </div>
 
         <!-- Custom Hand-Crafted Editorial Flow Diagram (SVG) -->
@@ -226,13 +239,15 @@
         </div>
     </div>
 </section>
+@endif
 
+@if(($site['show_mobile_gallery'] ?? '1') === '1')
 <!-- SECTION 3: TRUE MOBILE EXPERIENCE GALLERY -->
 <section class="section" id="mobile-views">
     <div class="container dn-reveal">
         <div class="section-header">
-            <h2>Teachers, accountants, and parents can use it right from their phones.</h2>
-            <p>Every mobile screen includes the floating Liquid Glass navigation bar at the bottom so daily roll call, fee checks, and report cards feel natural with one thumb.</p>
+            <h2>{{ $site['mobile_heading'] ?? 'Teachers, accountants, and parents can use it right from their phones.' }}</h2>
+            <p>{{ $site['mobile_subheading'] ?? 'Every mobile screen includes the floating Liquid Glass navigation bar at the bottom so daily roll call, fee checks, and report cards feel natural with one thumb.' }}</p>
         </div>
 
         <div class="mobile-gallery-grid">
@@ -281,13 +296,15 @@
         </div>
     </div>
 </section>
+@endif
 
+@if(($site['show_people_section'] ?? '1') === '1')
 <!-- SECTION 3B: HUMANIZE DETAIL — BUILT FOR EVERY PERSON ON CAMPUS -->
 <section class="section" id="people">
     <div class="container dn-reveal">
         <div class="section-header">
-            <h2>Software that respects the people who run your school.</h2>
-            <p>Technology shouldn’t add extra clicks to a busy morning. Here is what a calmer school day looks like for every person on campus.</p>
+            <h2>{{ $site['people_heading'] ?? 'Software that respects the people who run your school.' }}</h2>
+            <p>{{ $site['people_subheading'] ?? 'Technology shouldn’t add extra clicks to a busy morning. Here is what a calmer school day looks like for every person on campus.' }}</p>
         </div>
 
         <div class="human-moments-grid">
@@ -333,13 +350,15 @@
         </div>
     </div>
 </section>
+@endif
 
+@if(($site['show_features_section'] ?? '1') === '1')
 <!-- SECTION 4: FEATURE MODULES FROM DATABASE -->
 <section class="section" id="features">
     <div class="container dn-reveal">
         <div class="section-header">
-            <h2>Everything your campus needs in one calm workspace.</h2>
-            <p>Filter by department to see how SMS Academy supports your academic team, fee counter, library, and families.</p>
+            <h2>{{ $site['features_heading'] ?? 'Everything your campus needs in one calm workspace.' }}</h2>
+            <p>{{ $site['features_subheading'] ?? 'Filter by department to see how SMS Academy supports your academic team, fee counter, library, and families.' }}</p>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter feature modules">
@@ -370,13 +389,15 @@
         </div>
     </div>
 </section>
+@endif
 
+@if(($site['show_rbac_section'] ?? '1') === '1')
 <!-- SECTION 5: 7-ROLE ACCESS & NEPAL CALENDAR -->
 <section class="section" id="rbac">
     <div class="container dn-reveal">
         <div class="section-header">
-            <h2>Everyone sees what they need—and nothing they shouldn’t.</h2>
-            <p>Teachers only see their assigned classes, parents only see their own children, and fee records stay strictly within the accounts desk.</p>
+            <h2>{{ $site['rbac_heading'] ?? 'Everyone sees what they need—and nothing they shouldn’t.' }}</h2>
+            <p>{{ $site['rbac_subheading'] ?? 'Teachers only see their assigned classes, parents only see their own children, and fee records stay strictly within the accounts desk.' }}</p>
         </div>
 
         <div class="rbac-mobile-hint">Swipe sideways to see all 7 roles →</div>
@@ -441,13 +462,15 @@
         </div>
     </div>
 </section>
+@endif
 
+@if(($site['show_stories_section'] ?? '1') === '1')
 <!-- SECTION 5B: REAL SCHOOL VOICES -->
 <section class="section" id="stories">
     <div class="container dn-reveal">
         <div class="section-header">
-            <h2>Heard from principals and coordinators using it every day.</h2>
-            <p>Real stories from school teams who traded late-night spreadsheet checks for calmer evenings.</p>
+            <h2>{{ $site['stories_heading'] ?? 'Heard from principals and coordinators using it every day.' }}</h2>
+            <p>{{ $site['stories_subheading'] ?? 'Real stories from school teams who traded late-night spreadsheet checks for calmer evenings.' }}</p>
         </div>
 
         <div class="testimonial-grid">
@@ -468,13 +491,15 @@
         </div>
     </div>
 </section>
+@endif
 
+@if(($site['show_pricing_section'] ?? '1') === '1')
 <!-- SECTION 6: PRICING / DEPLOYMENT -->
 <section class="section" id="pricing">
     <div class="container dn-reveal">
         <div class="section-header">
-            <h2>Host it on your own school server, or let our team manage it for you.</h2>
-            <p>Choose the option that fits your school’s size and IT comfort level.</p>
+            <h2>{{ $site['pricing_heading'] ?? 'Host it on your own school server, or let our team manage it for you.' }}</h2>
+            <p>{{ $site['pricing_subheading'] ?? 'Choose the option that fits your school’s size and IT comfort level.' }}</p>
         </div>
 
         <div class="pricing-toggle" role="group" aria-label="Billing period">
@@ -522,13 +547,15 @@
         </div>
     </div>
 </section>
+@endif
 
+@if(($site['show_faq_section'] ?? '1') === '1')
 <!-- SECTION 7: FAQ -->
 <section class="dn-room-dark section" id="faq">
     <div class="container dn-reveal">
         <div class="section-header">
-            <h2>The questions schools usually ask before getting started.</h2>
-            <p>Clear, honest answers—no call required.</p>
+            <h2>{{ $site['faq_heading'] ?? 'The questions schools usually ask before getting started.' }}</h2>
+            <p>{{ $site['faq_subheading'] ?? 'Clear, honest answers—no call required.' }}</p>
         </div>
 
         <div class="faq-list">
@@ -544,16 +571,18 @@
         </div>
     </div>
 </section>
+@endif
 
+@if(($site['show_demo_section'] ?? '1') === '1')
 <!-- SECTION 8: DEMO REQUEST FORM -->
 <section class="section" id="demo">
     <div class="container demo-grid dn-reveal">
         <div>
             <h2 style="font-family:var(--font-display); font-size: clamp(2rem, 3.3vw, 2.75rem); margin: 0 0 14px; line-height:1.1;">
-                See SMS Academy running with your own school’s timetable and fee structure.
+                {{ $site['demo_heading'] ?? 'See SMS Academy running with your own school’s timetable and fee structure.' }}
             </h2>
             <p style="color: var(--dn-ink-2); margin-bottom: 24px;">
-                Tell us a little about your school, and we’ll set up a calm 20-minute walkthrough showing admissions, BS/AD attendance, report cards, and fee receipts.
+                {{ $site['demo_subheading'] ?? 'Tell us a little about your school, and we’ll set up a calm 20-minute walkthrough showing admissions, BS/AD attendance, report cards, and fee receipts.' }}
             </p>
             <ul class="module-list">
                 <li>Tailored to your classes, sections, and fee categories</li>
@@ -564,14 +593,14 @@
 
         <div class="demo-form-card liquid-glass-card">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px; flex-wrap:wrap;">
-                <h3 style="margin: 0; font-family:var(--font-display); font-size:1.45rem;">Let’s walk through it together</h3>
+                <h3 style="margin: 0; font-family:var(--font-display); font-size:1.45rem;">{{ $site['demo_form_title'] ?? 'Let’s walk through it together' }}</h3>
                 <span class="draft-actions" id="draft-actions" style="display:none;">
                     <span id="draft-status">Saved just now</span>
                     <button type="button" class="draft-btn" id="draft-clear-btn">Clear</button>
                     <button type="button" class="draft-btn" id="draft-undo-btn" style="display:none;">Undo</button>
                 </span>
             </div>
-            <p style="margin: 0 0 18px; font-size: 0.88rem; color: var(--dn-muted);">No sales pressure—we’ll prepare a friendly walkthrough for your team.</p>
+            <p style="margin: 0 0 18px; font-size: 0.88rem; color: var(--dn-muted);">{{ $site['demo_form_subtitle'] ?? 'No sales pressure—we’ll prepare a friendly walkthrough for your team.' }}</p>
 
             @if (session('demo_success'))
                 <div class="alert alert-success">{{ session('demo_success') }}</div>
@@ -644,6 +673,7 @@
         </div>
     </div>
 </section>
+@endif
 @endsection
 
 @push('scripts')

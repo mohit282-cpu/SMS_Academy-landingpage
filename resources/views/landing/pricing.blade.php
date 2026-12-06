@@ -4,8 +4,8 @@
 <section class="section" id="pricing">
     <div class="container">
         <div class="section-header">
-            <h1>Host it on your own school server, or let our team manage it for you.</h1>
-            <p>Start free with the self-hosted edition or pick a managed cloud plan with daily backups and priority staff support.</p>
+            <h1>{{ $site['pricing_heading'] ?? 'Host it on your own school server, or let our team manage it for you.' }}</h1>
+            <p>{{ $site['pricing_subheading'] ?? 'Start free with the self-hosted edition or pick a managed cloud plan with daily backups and priority staff support.' }}</p>
         </div>
 
         <div class="pricing-toggle" role="group" aria-label="Billing period">

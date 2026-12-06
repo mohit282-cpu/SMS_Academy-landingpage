@@ -4,8 +4,8 @@
 <section class="dn-room-dark section" id="faq">
     <div class="container">
         <div class="section-header">
-            <h1>The questions schools usually ask before getting started.</h1>
-            <p>Clear, honest answers—no call required.</p>
+            <h1>{{ $site['faq_heading'] ?? 'The questions schools usually ask before getting started.' }}</h1>
+            <p>{{ $site['faq_subheading'] ?? 'Clear, honest answers—no call required.' }}</p>
         </div>
 
         <div class="faq-list">

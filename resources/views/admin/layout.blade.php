@@ -222,9 +222,15 @@
             <span>SMS Academy <span class="brand-sub">Content Admin</span></span>
         </a>
 
-        <div class="admin-actions">
-            <a href="{{ route('admin.dashboard') }}" class="btn btn-ghost btn-sm">← Dashboard</a>
-            <a href="{{ route('landing.home') }}" class="btn btn-ghost btn-sm">View Landing</a>
+        <div class="admin-actions" style="flex-wrap:wrap;">
+            <a href="{{ route('admin.dashboard') }}" class="btn btn-ghost btn-sm">Dashboard</a>
+            <a href="{{ route('admin.content.settings.edit') }}" class="btn btn-ghost btn-sm">Page Settings</a>
+            <a href="{{ route('admin.content.features.index') }}" class="btn btn-ghost btn-sm">Features</a>
+            <a href="{{ route('admin.content.pricing.index') }}" class="btn btn-ghost btn-sm">Pricing</a>
+            <a href="{{ route('admin.content.testimonials.index') }}" class="btn btn-ghost btn-sm">Testimonials</a>
+            <a href="{{ route('admin.content.faqs.index') }}" class="btn btn-ghost btn-sm">FAQs</a>
+            <a href="{{ route('admin.leads') }}" class="btn btn-ghost btn-sm">Leads</a>
+            <a href="{{ route('landing.home') }}" class="btn btn-ghost btn-sm">View Landing ↗</a>
             <form action="{{ route('admin.logout') }}" method="POST" style="display:inline;">
                 @csrf
                 <button type="submit" class="btn btn-secondary btn-sm">Sign Out</button>

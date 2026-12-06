@@ -4,8 +4,8 @@
 <section class="section" id="features">
     <div class="container">
         <div class="section-header">
-            <h1>Everything your school team needs in one calm workspace.</h1>
-            <p>Filter by department to see how SMS Academy supports admissions, daily roll call, exam grading, fee billing, and library loans.</p>
+            <h1>{{ $site['features_heading'] ?? 'Everything your school team needs in one calm workspace.' }}</h1>
+            <p>{{ $site['features_subheading'] ?? 'Filter by department to see how SMS Academy supports admissions, daily roll call, exam grading, fee billing, and library loans.' }}</p>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter feature modules">

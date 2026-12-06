@@ -61,6 +61,25 @@
             </div>
         </div>
 
+        <div class="card" style="margin-bottom:24px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+                <div>
+                    <h2 style="font-family:var(--font-display); font-size:1.25rem; margin:0;">Landing Page Content Control</h2>
+                    <p style="font-size:0.86rem; color:var(--ink-500); margin:4px 0 0;">Edit every section, copy block, module, plan, story, and FAQ shown on the public site.</p>
+                </div>
+                <a href="{{ route('admin.content.settings.edit') }}" class="btn btn-primary btn-sm">Open Page &amp; Section Settings</a>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px;">
+                <a href="{{ route('admin.content.settings.edit') }}" class="btn btn-secondary" style="justify-content:flex-start;">Page &amp; Section Copy</a>
+                <a href="{{ route('admin.content.features.index') }}" class="btn btn-secondary" style="justify-content:flex-start;">Feature Modules</a>
+                <a href="{{ route('admin.content.pricing.index') }}" class="btn btn-secondary" style="justify-content:flex-start;">Pricing Plans</a>
+                <a href="{{ route('admin.content.testimonials.index') }}" class="btn btn-secondary" style="justify-content:flex-start;">Testimonials</a>
+                <a href="{{ route('admin.content.faqs.index') }}" class="btn btn-secondary" style="justify-content:flex-start;">FAQs</a>
+                <a href="{{ route('admin.leads') }}" class="btn btn-secondary" style="justify-content:flex-start;">Demo Leads</a>
+                <a href="{{ route('admin.subscribers') }}" class="btn btn-secondary" style="justify-content:flex-start;">Subscribers</a>
+            </div>
+        </div>
+
         <div class="grid-dash" style="display:grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px;">
             <div class="rbac-wrap">
                 <div style="padding: 20px 24px; border-bottom: 1px solid var(--border-warm); display:flex; justify-content:space-between; align-items:center;">

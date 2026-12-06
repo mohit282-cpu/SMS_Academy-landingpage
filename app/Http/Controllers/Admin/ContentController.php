@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Faq;
 use App\Models\FeatureModule;
 use App\Models\PricingPlan;
+use App\Models\SiteSetting;
 use App\Models\Testimonial;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -417,5 +418,50 @@ class ContentController extends Controller
         $faq->delete();
 
         return back()->with('saved', 'FAQ deleted.');
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Landing Page & Section Settings                                     */
+    /* ------------------------------------------------------------------ */
+
+    public function settingsEdit(): View|RedirectResponse
+    {
+        if ($redirect = $this->requireAuth(request())) {
+            return $redirect;
+        }
+
+        $settings = SiteSetting::orderBy('sort_order')
+            ->orderBy('id')
+            ->get()
+            ->groupBy('group');
+
+        return view('admin.content.settings', compact('settings'));
+    }
+
+    public function settingsUpdate(Request $request): RedirectResponse
+    {
+        if (! auth()->check()) {
+            return redirect()->route('admin.login');
+        }
+
+        $allSettings = SiteSetting::all();
+        $submitted = $request->input('settings', []);
+
+        foreach ($allSettings as $setting) {
+            if ($setting->type === 'boolean') {
+                $value = array_key_exists($setting->key, $submitted) && $submitted[$setting->key] ? '1' : '0';
+            } else {
+                $value = (string) ($submitted[$setting->key] ?? '');
+            }
+
+            if ($setting->value !== $value) {
+                $setting->update(['value' => $value]);
+            }
+        }
+
+        SiteSetting::clearCache();
+
+        return redirect()->route('admin.content.settings.edit')
+            ->with('saved', 'Landing page settings updated and published.');
     }
 }

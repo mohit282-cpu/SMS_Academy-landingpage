@@ -4,8 +4,8 @@
 <section class="section" id="rbac">
     <div class="container">
         <div class="section-header">
-            <h1>Everyone sees what they need—and nothing they shouldn’t.</h1>
-            <p>Teachers only see their assigned classrooms, parents only see their own children, and fee records stay strictly within the accounts desk.</p>
+            <h1>{{ $site['rbac_heading'] ?? 'Everyone sees what they need—and nothing they shouldn’t.' }}</h1>
+            <p>{{ $site['rbac_subheading'] ?? 'Teachers only see their assigned classrooms, parents only see their own children, and fee records stay strictly within the accounts desk.' }}</p>
         </div>
 
         <div class="rbac-mobile-hint">Swipe sideways to see all 7 roles →</div>

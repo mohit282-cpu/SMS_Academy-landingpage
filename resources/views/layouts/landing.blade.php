@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? 'SMS Academy' }} — School Management Software</title>
+    <title>{{ $title ?? ($site['brand_name'] ?? 'SMS Academy') }} — {{ $site['brand_tagline'] ?? 'School Management Software' }}</title>
     <meta name="description" content="Admissions, daily attendance, fee billing, report cards, and parent updates connected in one place for Nepali schools and colleges.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,10 +54,10 @@
 <header class="desktop-navbar">
     <div class="desktop-navbar-inner">
         <a href="{{ route('landing.home') }}" class="brand">
-            <span class="brand-mark">S</span>
+            <span class="brand-mark">{{ $site['brand_mark'] ?? 'S' }}</span>
             <span>
-                SMS Academy
-                <span class="brand-sub">School Management Software</span>
+                {{ $site['brand_name'] ?? 'SMS Academy' }}
+                <span class="brand-sub">{{ $site['brand_tagline'] ?? 'School Management Software' }}</span>
             </span>
         </a>
 
@@ -70,7 +70,7 @@
         </nav>
 
         <div class="nav-actions">
-            <a href="{{ route('landing.demo') }}" class="btn btn-brand">Book a Demo</a>
+            <a href="{{ route('landing.demo') }}" class="btn btn-brand">{{ $site['nav_cta_label'] ?? 'Book a Demo' }}</a>
         </div>
     </div>
 </header>
@@ -78,8 +78,8 @@
 <!-- SEPARATE MOBILE TOP BAR (<= 980px) -->
 <header class="mobile-topbar">
     <a href="{{ route('landing.home') }}" class="brand">
-        <span class="brand-mark">S</span>
-        <span>SMS Academy</span>
+        <span class="brand-mark">{{ $site['brand_mark'] ?? 'S' }}</span>
+        <span>{{ $site['brand_name'] ?? 'SMS Academy' }}</span>
     </a>
     <div style="display:flex; align-items:center; gap:8px;">
         <a href="{{ route('landing.demo') }}" class="btn btn-brand" style="min-height:38px; padding:6px 14px; font-size:0.8rem;">Book Demo</a>
@@ -155,11 +155,11 @@
         <div class="footer-cols">
             <div>
                 <div class="brand" style="margin-bottom: 10px;">
-                    <span class="brand-mark">S</span>
-                    <span>SMS Academy</span>
+                    <span class="brand-mark">{{ $site['brand_mark'] ?? 'S' }}</span>
+                    <span>{{ $site['brand_name'] ?? 'SMS Academy' }}</span>
                 </div>
                 <p style="margin: 0; font-size: 0.88rem;">
-                    Admissions, daily attendance, fee billing, marksheets, and parent updates connected in one place.
+                    {{ $site['footer_tagline'] ?? 'Admissions, daily attendance, fee billing, marksheets, and parent updates connected in one place.' }}
                 </p>
             </div>
 
@@ -194,8 +194,8 @@
         </div>
 
         <div class="footer-bottom">
-            <span>&copy; {{ date('Y') }} SMS Academy</span>
-            <span>Built for Nepali Schools &amp; Colleges &bull; Bikram Sambat (BS) &amp; AD Ready</span>
+            <span>&copy; {{ date('Y') }} {{ $site['brand_name'] ?? 'SMS Academy' }}</span>
+            <span>{{ $site['footer_note'] ?? 'Built for Nepali Schools & Colleges • Bikram Sambat (BS) & AD Ready' }}</span>
         </div>
     </div>
 </footer>

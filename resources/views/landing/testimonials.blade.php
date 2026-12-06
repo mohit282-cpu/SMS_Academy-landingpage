@@ -4,8 +4,8 @@
 <section class="section">
     <div class="container">
         <div class="section-header">
-            <h1>Loved by principals, coordinators, and busy school offices.</h1>
-            <p>Real stories from school teams who replaced late-night spreadsheet checks with calm, connected daily routines.</p>
+            <h1>{{ $site['stories_heading'] ?? 'Loved by principals, coordinators, and busy school offices.' }}</h1>
+            <p>{{ $site['stories_subheading'] ?? 'Real stories from school teams who replaced late-night spreadsheet checks with calm, connected daily routines.' }}</p>
         </div>
 
         <div class="testimonial-grid">
