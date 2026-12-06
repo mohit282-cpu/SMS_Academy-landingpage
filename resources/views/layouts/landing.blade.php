@@ -36,9 +36,6 @@
         </nav>
 
         <div class="nav-actions">
-            <a href="{{ route('landing.leads') }}" class="btn btn-glass">
-                Inquiries ({{ $demoCount ?? 0 }})
-            </a>
             <a href="{{ route('landing.demo') }}" class="btn btn-brand">Book a demo</a>
         </div>
     </div>
