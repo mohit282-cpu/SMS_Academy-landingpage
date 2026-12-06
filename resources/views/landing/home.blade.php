@@ -1,269 +1,231 @@
 @extends('layouts.landing')
 
 @section('content')
-<!-- SECTION 1: HERO -->
+<!-- SECTION 1: HERO WITH REAL DESKTOP & MOBILE SCREENSHOTS -->
 <section class="dn-room hero" id="agy-hero">
     <canvas id="agy-particles-canvas" aria-hidden="true"></canvas>
     <div class="container hero-grid">
         <div class="dn-hero-stagger">
             <div class="dn-eyebrow">
-                <span class="dn-roll-dot" style="--dot:#4285F4;"></span>
-                Trusted by schools across Nepal · PHP • Laravel • MySQL 8.0
+                <span class="dn-roll-dot" style="--dot:#D45D3B;"></span>
+                Built for Nepali Schools &amp; Colleges · Dual BS &amp; AD Calendar
             </div>
-            <h1>Run your entire school on <span style="position:relative; display:inline-block;">one platform.<svg viewBox="0 0 220 14" fill="none" style="position:absolute; left:0; bottom:-6px; width:100%; height:10px; pointer-events:none;" aria-hidden="true"><path d="M3 10C55 3 145 2 217 9" stroke="#D45D3B" stroke-width="3.5" stroke-linecap="round"/></svg></span><span class="dn-caret" aria-hidden="true"></span></h1>
+            <h1>Run your whole school <span style="position:relative; display:inline-block;">without chasing spreadsheets.<svg viewBox="0 0 220 14" fill="none" style="position:absolute; left:0; bottom:-6px; width:100%; height:10px; pointer-events:none;" aria-hidden="true"><path d="M3 10C55 3 145 2 217 9" stroke="#D45D3B" stroke-width="3.5" stroke-linecap="round"/></svg></span><span class="dn-caret" aria-hidden="true"></span></h1>
             <p class="hero-lead">
-                Admissions, teaching, Dual BS/AD attendance, CDC marksheets, and idempotent fee billing on a single MySQL record—so every office works from the same source of truth.
+                Admissions, daily attendance, fee billing, exam report cards, library loans, and parent updates stay connected in one place—so your staff never enters the same student details twice.
             </p>
 
             <div class="hero-ctas">
-                <a href="{{ route('landing.demo') }}" class="btn btn-brand btn-lg">Book a Free Demo</a>
-                <a href="{{ route('landing.pricing') }}" class="btn btn-outline btn-lg">View Plans</a>
+                <a href="#demo" class="btn btn-brand btn-lg">Book a Free Demo</a>
+                <a href="#tour" class="btn btn-outline btn-lg">See Inside the Software</a>
             </div>
 
             <div class="hero-meta">
                 <div>
                     <div class="meta-val">7 Roles</div>
-                    <div class="meta-lbl">Isolated RBAC gates</div>
+                    <div class="meta-lbl">Principal, Staff, Parents &amp; Students</div>
+                </div>
+                <div>
+                    <div class="meta-val">BS &amp; AD</div>
+                    <div class="meta-lbl">Nepali &amp; English dates synced</div>
                 </div>
                 <div>
                     <div class="meta-val">753 Palikas</div>
-                    <div class="meta-lbl">Dual BS / AD native</div>
-                </div>
-                <div>
-                    <div class="meta-val">ACID Lock</div>
-                    <div class="meta-lbl">Zero double-billing</div>
+                    <div class="meta-lbl">Nepal provinces &amp; wards built in</div>
                 </div>
             </div>
         </div>
 
-        <!-- Interactive One-Record Console -->
-        <div class="dn-console" aria-label="Unified Platform Live Console">
-            <div class="dn-console-top">
-                <span>SMS_LARAVEL // UNIFIED DATABASE</span>
-                <span>SESSION 2083/84 BS</span>
-            </div>
-
-            <div class="dn-console-tabs" role="tablist">
-                <button type="button" class="preview-tab active" data-role="super_admin">Super Admin</button>
-                <button type="button" class="preview-tab" data-role="accountant">Accountant</button>
-                <button type="button" class="preview-tab" data-role="teacher">Teacher</button>
-                <button type="button" class="preview-tab" data-role="parent">Parent</button>
-            </div>
-
-            <div class="dn-console-body">
-                <div class="dn-wire-bar">
-                    <span>SINGLE MYSQL RECORD</span>
-                    <svg class="dn-wire-svg" viewBox="0 0 64 14" aria-hidden="true">
-                        <path d="M0 7 H64" stroke="rgba(111,211,232,0.22)" stroke-width="2" fill="none"/>
-                        <path class="dn-wire-pulse" d="M0 7 H64"/>
-                    </svg>
-                    <span class="dn-hub-ring" aria-hidden="true"></span>
-                    <svg class="dn-wire-svg" viewBox="0 0 64 14" aria-hidden="true">
-                        <path d="M0 7 H64" stroke="rgba(111,211,232,0.22)" stroke-width="2" fill="none"/>
-                        <path class="dn-wire-pulse" d="M0 7 H64"/>
-                    </svg>
-                    <span>ALL 7 PORTALS</span>
+        <!-- Real Live Desktop + Mobile Product Screenshots -->
+        <div class="hero-showcase" aria-label="Real SMS Academy Desktop and Mobile Software Screenshots">
+            <div class="desktop-frame">
+                <div class="desktop-frame-bar">
+                    <div class="frame-dots"><span></span><span></span><span></span></div>
+                    <span>one.smsacademy0.dpdns.org — Live School Dashboard</span>
                 </div>
-                <div class="preview-kpis">
-                    <div class="kpi-box">
-                        <div class="kpi-title" id="kpi-1-label">Active Students</div>
-                        <div class="kpi-num" id="kpi-1-val">1,482</div>
-                    </div>
-                    <div class="kpi-box">
-                        <div class="kpi-title" id="kpi-2-label">Security &amp; Audit</div>
-                        <div class="kpi-num" id="kpi-2-val">0 Alerts</div>
-                    </div>
-                </div>
-                <div class="preview-list" id="preview-rows">
-                    <div class="preview-row">
-                        <span>New admission auto-generates ADM_No &amp; Parent login</span>
-                        <span class="preview-badge">Synced</span>
-                    </div>
-                    <div class="preview-row">
-                        <span>Sensitive student &amp; fee data never cached on shared PCs</span>
-                        <span class="preview-badge">Protected</span>
-                    </div>
-                    <div class="preview-row">
-                        <span>Instant mobile alerts sent to parents without an app store</span>
-                        <span class="preview-badge">Delivered</span>
-                    </div>
-                </div>
+                <img src="{{ asset('screenshots/desktop-dashboard.webp') }}"
+                     alt="SMS Academy live desktop dashboard showing school overview, attendance, and quick actions"
+                     width="1440" height="900">
             </div>
-        </div>
-    </div>
-
-    <!-- Trust Bar -->
-    <div class="hero-trust" style="margin-top:48px; padding-top:32px; border-top:1px solid rgba(255,255,255,0.08);">
-        <div class="trust-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:24px; text-align:center;">
-            <div class="trust-item">
-                <div class="trust-num">753+</div>
-                <div class="trust-lbl">Palikas covered natively</div>
-            </div>
-            <div class="trust-item">
-                <div class="trust-num">7</div>
-                <div class="trust-lbl">Isolated user roles</div>
-            </div>
-            <div class="trust-item">
-                <div class="trust-num">0</div>
-                <div class="trust-lbl">Duplicate billing (ACID locks)</div>
-            </div>
-            <div class="trust-item">
-                <div class="trust-num">MIT</div>
-                <div class="trust-lbl">Licensed core, self-host</div>
+            <div class="mobile-frame">
+                <img src="{{ asset('screenshots/mobile-dashboard.webp') }}"
+                     alt="SMS Academy mobile phone dashboard view"
+                     width="390" height="844">
             </div>
         </div>
     </div>
 </section>
 
 <!-- INFINITE MARQUEE -->
-<div class="dn-roll" aria-label="Platform Capabilities Ticker">
+<div class="dn-roll" aria-label="Key School Workflows">
     <div class="dn-roll-track">
         @for ($i = 0; $i < 2; $i++)
             <div class="dn-roll-group" @if($i === 1) aria-hidden="true" @endif>
-                <span class="dn-roll-item"><span class="dn-roll-dot"></span>PHP 8.2+ Strict Typing</span>
-                <span class="dn-roll-item"><span class="dn-roll-dot"></span>Laravel MVC Architecture</span>
-                <span class="dn-roll-item"><span class="dn-roll-dot"></span>MySQL 8.0 InnoDB Row Locks</span>
-                <span class="dn-roll-item"><span class="dn-roll-dot"></span>Dual Bikram Sambat (BS / AD)</span>
+                <span class="dn-roll-item"><span class="dn-roll-dot"></span>One-Tap Daily Attendance (BS &amp; AD)</span>
+                <span class="dn-roll-item"><span class="dn-roll-dot"></span>Error-Free Fee Billing &amp; Dual-Dated Receipts</span>
+                <span class="dn-roll-item"><span class="dn-roll-dot"></span>CDC Letter Grading, 4.0 GPA &amp; Marksheets</span>
+                <span class="dn-roll-item"><span class="dn-roll-dot"></span>Sibling-Linked Parent Portal</span>
+                <span class="dn-roll-item"><span class="dn-roll-dot"></span>Library Book Loans &amp; Overdue Fines</span>
+                <span class="dn-roll-item"><span class="dn-roll-dot"></span>Bus Routes, Hostel Beds &amp; Visitor Logs</span>
                 <span class="dn-roll-item"><span class="dn-roll-dot"></span>7 Provinces • 77 Districts • 753 Palikas</span>
-                <span class="dn-roll-item"><span class="dn-roll-dot"></span>Nepal CDC 4.0 GPA &amp; Marksheets</span>
-                <span class="dn-roll-item"><span class="dn-roll-dot"></span>Offline PWA &amp; VAPID Web Push</span>
-                <span class="dn-roll-item"><span class="dn-roll-dot"></span>php artisan sms:install Clean Setup</span>
+                <span class="dn-roll-item"><span class="dn-roll-dot"></span>Installable Mobile App (No App Store Needed)</span>
             </div>
         @endfor
     </div>
 </div>
 
-<!-- SECTION 2: OUTCOMES (benefit-led) -->
-<section class="section section-alt" id="outcomes">
+<!-- SECTION 2: END-TO-END SCHOOL LIFECYCLE & INTERACTIVE SCREEN TOUR -->
+<section class="section section-alt" id="tour">
     <div class="container dn-reveal">
         <div class="section-header">
-            <span class="section-tag">Outcomes, Not Just Features</span>
-            <h2>What changes the day you switch.</h2>
-            <p>One record, one source of truth—admissions, fees, marksheets, and attendance stay in sync automatically.</p>
+            <span class="section-tag">How It Helps Every Day</span>
+            <h2>From first admission to graduation—every school task connects automatically.</h2>
+            <p>When your front desk admits a student once, their class roster, attendance register, fee ledger, library card, and parent portal are ready right away.</p>
         </div>
 
-        <div class="outcomes-grid" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:24px; margin-bottom: 48px;">
-            <div class="outcome-card dn-card">
-                <div class="outcome-icon" style="font-size:2rem; margin-bottom:12px;">@include('partials.icon', ['type' => 'academic', 'size' => '2rem', 'color' => '#4285F4'])</div>
-                <h3>Admissions Without Paperwork</h3>
-                <p class="dn-text-sm dn-text-tertiary">Automated ADM_No registration, dual BS/AD DOB, sibling-linked parent portals, and one-click bulk promotion.</p>
-            </div>
-            <div class="outcome-card dn-card">
-                <div class="outcome-icon" style="font-size:2rem; margin-bottom:12px;">@include('partials.icon', ['type' => 'exams', 'size' => '2rem', 'color' => '#6FD3E8'])</div>
-                <h3>Grading Without Spreadsheets</h3>
-                <p class="dn-text-sm dn-text-tertiary">CDC letter grading, 4.0 GPA, batch mark entry, broadsheet tabulation, and scratch-card PIN marksheets.</p>
-            </div>
-            <div class="outcome-card dn-card">
-                <div class="outcome-icon" style="font-size:2rem; margin-bottom:12px;">@include('partials.icon', ['type' => 'finance', 'size' => '2rem', 'color' => '#FDBA74'])</div>
-                <h3>Fees Without Double-Billing</h3>
-                <p class="dn-text-sm dn-text-tertiary">Idempotent InnoDB fee ledger, row-level payment locks, dual-dated PDF receipts, and partial-payment tracking.</p>
-            </div>
-        </div>
-
-        <!-- 5-Stage End-to-End School Lifecycle -->
-        <div class="section-header" style="margin-bottom: 24px;">
-            <span class="section-tag">How The Whole Software Works</span>
-            <h2 style="font-size: clamp(1.6rem, 2.8vw, 2.2rem);">Your entire academic year in five connected steps.</h2>
-        </div>
-
+        <!-- 5-Stage School Year Lifecycle -->
         <div class="lifecycle-grid">
             <div class="lifecycle-step dn-card-raise">
                 <span class="lifecycle-num">STEP 01</span>
                 <h4>Admission &amp; Parent Link</h4>
-                <p>Register students with dual BS/AD birthdays, auto-generate ADM_No, and link siblings to one parent login.</p>
+                <p>Register students with BS/AD birth dates, assign an admission number, and link siblings to one parent login.</p>
             </div>
             <div class="lifecycle-step dn-card-raise">
                 <span class="lifecycle-num">STEP 02</span>
                 <h4>Daily Attendance &amp; Classes</h4>
-                <p>Teachers mark classroom roll call in seconds, share homework &amp; study notes, and follow conflict-free timetables.</p>
+                <p>Teachers mark classroom roll call in seconds, share homework &amp; notes, and follow conflict-free timetables.</p>
             </div>
             <div class="lifecycle-step dn-card-raise">
                 <span class="lifecycle-num">STEP 03</span>
-                <h4>Exams &amp; CDC Marksheets</h4>
-                <p>Enter CA and final marks in spreadsheet speed, generate broadsheets, and issue PIN-protected PDF report cards.</p>
+                <h4>Exams &amp; Marksheets</h4>
+                <p>Enter term marks in a clean grid, review class broadsheets, and issue PIN-protected PDF report cards.</p>
             </div>
             <div class="lifecycle-step dn-card-raise">
                 <span class="lifecycle-num">STEP 04</span>
-                <h4>Fee Billing &amp; Campus Ops</h4>
-                <p>Bill tuition, bus, and hostel fees in NPR, record partial payments with zero duplicates, and track library loans.</p>
+                <h4>Fee Counter &amp; Library</h4>
+                <p>Collect tuition, bus, and hostel fees in NPR with zero double-charging, and track library books &amp; fines.</p>
             </div>
             <div class="lifecycle-step dn-card-raise">
                 <span class="lifecycle-num">STEP 05</span>
-                <h4>Promotion &amp; Alumni Archive</h4>
-                <p>Promote passing classes in bulk to the next BS academic year and archive graduating students permanently.</p>
+                <h4>Promotion &amp; Alumni</h4>
+                <p>Move passing classes up to the next academic year in bulk and keep graduated student records safely archived.</p>
             </div>
         </div>
 
-        <!-- Interactive "Inside the Software" Tour -->
+        <!-- Interactive "Inside the Software" Tour with Real Desktop + Mobile Screenshots -->
         <div class="section-header" style="margin-bottom: 24px;">
-            <span class="section-tag">Interactive Software Tour</span>
-            <h2 style="font-size: clamp(1.6rem, 2.8vw, 2.2rem);">Explore every workspace inside SMS Academy.</h2>
+            <span class="section-tag">Real Software Preview</span>
+            <h2 style="font-size: clamp(1.6rem, 2.8vw, 2.2rem);">Click any school desk below to inspect the real screens.</h2>
         </div>
 
         <div class="tour-shell">
             <div class="tour-nav" role="tablist" aria-label="Software Workspace Tour">
                 <button type="button" class="tour-btn active" data-tour="admissions">
-                    <strong>1. Admissions &amp; Student Profiles</strong>
-                    <span>ADM_No, sibling linking &amp; bulk promotions</span>
+                    <strong>1. Admissions &amp; Student Records</strong>
+                    <span>Student profiles, sibling links &amp; class rosters</span>
                 </button>
-                <button type="button" class="tour-btn" data-tour="academics">
-                    <strong>2. Attendance, Timetable &amp; E-Learning</strong>
-                    <span>Roll call, homework, quizzes &amp; lesson plans</span>
+                <button type="button" class="tour-btn" data-tour="attendance">
+                    <strong>2. Daily Attendance (BS &amp; AD)</strong>
+                    <span>Fast classroom roll call on tablet, phone &amp; PC</span>
                 </button>
                 <button type="button" class="tour-btn" data-tour="exams">
                     <strong>3. Exams, CDC Grading &amp; Marksheets</strong>
-                    <span>CA marks, 4.0 GPA, broadsheets &amp; Scratch PINs</span>
+                    <span>Batch mark entry, 4.0 GPA &amp; report cards</span>
                 </button>
-                <button type="button" class="tour-btn" data-tour="finance">
-                    <strong>4. Fee Billing, Accounting &amp; Payroll</strong>
-                    <span>NPR invoices, dual-dated receipts &amp; payslips</span>
+                <button type="button" class="tour-btn" data-tour="billing">
+                    <strong>4. Fee Counter &amp; Payment Receipts</strong>
+                    <span>Monthly invoices, partial payments &amp; PDF receipts</span>
                 </button>
-                <button type="button" class="tour-btn" data-tour="campus">
-                    <strong>5. Library, Transport, Hostel &amp; Visitors</strong>
-                    <span>ISBN loans, overdue fines, bus routes &amp; beds</span>
-                </button>
-                <button type="button" class="tour-btn" data-tour="pwa">
-                    <strong>6. Parent App (PWA), Notices &amp; IEMIS</strong>
-                    <span>Offline mobile app, push alerts &amp; SEE exports</span>
+                <button type="button" class="tour-btn" data-tour="library">
+                    <strong>5. Library Catalog &amp; Book Loans</strong>
+                    <span>Book inventory, issue/return &amp; overdue fines</span>
                 </button>
             </div>
 
             <div class="tour-screen" id="tour-screen">
                 <div>
                     <div class="tour-screen-head">
-                        <h3 id="tour-title" style="margin:0; font-family:var(--font-display); font-size:1.6rem;">Admissions &amp; Student Profiles</h3>
-                        <span class="tour-screen-badge" id="tour-badge">Admin &amp; Office</span>
+                        <h3 id="tour-title" style="margin:0; font-family:var(--font-display); font-size:1.55rem;">Admissions &amp; Student Records</h3>
+                        <span class="tour-screen-badge" id="tour-badge">Front Office &amp; Admin</span>
                     </div>
-                    <p id="tour-desc" style="margin:0; color:var(--dn-on-navy-2); font-size:0.94rem;">
-                        Replace paper admission registers with a searchable student directory. Every student gets an automatic admission number, dual Bikram Sambat / AD birth date, Palika address, and linked parent portal account.
+                    <p id="tour-desc" style="margin:0; color:var(--dn-on-navy-2); font-size:0.93rem;">
+                        Keep every student’s admission number, photo, BS/AD birthday, Palika address, and parent contact in one organized place—with siblings automatically linked to a single parent account.
                     </p>
                     <ul class="tour-points" id="tour-points">
-                        <li>✓ Auto-generated ADM_No &amp; photo profiles</li>
-                        <li>✓ Multiple siblings linked to one parent login</li>
-                        <li>✓ Online entrance exam result lookup</li>
-                        <li>✓ One-click end-of-year class promotion</li>
+                        <li>✓ Automatic admission numbers (ADM_No)</li>
+                        <li>✓ Siblings linked under one parent login</li>
+                        <li>✓ Bulk class promotion at year-end</li>
+                        <li>✓ Graduated alumni archive</li>
                     </ul>
                 </div>
-                <div style="margin-top:20px; padding-top:14px; border-top:1px solid var(--dn-navy-line); display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:var(--dn-on-navy-2);">
-                    <span>Included in every SMS Academy installation</span>
-                    <a href="#demo" style="color:var(--dn-accent); font-weight:600;">Request walkthrough of this module →</a>
+
+                <div class="tour-visual">
+                    <img id="tour-desktop-img"
+                         class="tour-desktop-shot"
+                         src="{{ asset('screenshots/desktop-admissions.webp') }}"
+                         alt="SMS Academy Admissions and Student Records desktop screen"
+                         loading="lazy">
+                    <img id="tour-mobile-img"
+                         class="tour-mobile-shot"
+                         src="{{ asset('screenshots/mobile-dashboard.webp') }}"
+                         alt="SMS Academy mobile screen preview"
+                         loading="lazy">
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- SECTION 3: FEATURE MODULES -->
-<section class="section section-surface" id="features">
+<!-- SECTION 3: TRUE MOBILE EXPERIENCE GALLERY -->
+<section class="section section-surface">
     <div class="container dn-reveal">
         <div class="section-header">
-            <span class="section-tag">Feature Modules</span>
-            <h2>Every workflow your school needs.</span>
-            <p>All modules stored in MySQL and ready to deploy with <code>php artisan sms:install</code>.</p>
+            <span class="section-tag">Works On Any Phone</span>
+            <h2>Teachers, accountants, and parents can use it right from their phones.</h2>
+            <p>No Play Store or App Store download required. Open it in Chrome or Safari and pin it to your home screen for quick daily roll call, fee checks, and report cards.</p>
+        </div>
+
+        <div class="mobile-gallery-grid">
+            <div class="mobile-shot-card dn-card-raise">
+                <img src="{{ asset('screenshots/mobile-dashboard.webp') }}" alt="Mobile dashboard view on 390px phone screen" loading="lazy">
+                <strong>School Overview</strong>
+                <span>Quick daily summary</span>
+            </div>
+            <div class="mobile-shot-card dn-card-raise">
+                <img src="{{ asset('screenshots/mobile-attendance.webp') }}" alt="Mobile student attendance roll call screen" loading="lazy">
+                <strong>Classroom Roll Call</strong>
+                <span>Mark present or absent fast</span>
+            </div>
+            <div class="mobile-shot-card dn-card-raise">
+                <img src="{{ asset('screenshots/mobile-billing.webp') }}" alt="Mobile student fee invoices and payments screen" loading="lazy">
+                <strong>Fee Invoices</strong>
+                <span>Check dues &amp; receipts</span>
+            </div>
+            <div class="mobile-shot-card dn-card-raise">
+                <img src="{{ asset('screenshots/mobile-exams.webp') }}" alt="Mobile exam marks entry screen" loading="lazy">
+                <strong>Exam Marks</strong>
+                <span>Enter &amp; review grades</span>
+            </div>
+            <div class="mobile-shot-card dn-card-raise">
+                <img src="{{ asset('screenshots/mobile-library.webp') }}" alt="Mobile library catalogue and loans screen" loading="lazy">
+                <strong>Library Desk</strong>
+                <span>Track books &amp; returns</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 4: FEATURE MODULES FROM DATABASE -->
+<section class="section section-alt" id="features">
+    <div class="container dn-reveal">
+        <div class="section-header">
+            <span class="section-tag">Complete School Toolkit</span>
+            <h2>Everything your campus needs in one calm workspace.</h2>
+            <p>Filter by department to see how SMS Academy supports your academic team, fee counter, library, and families.</p>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter feature modules">
-            <button type="button" class="filter-btn active" data-filter="All">All Modules</button>
+            <button type="button" class="filter-btn active" data-filter="All">All Workflows</button>
             @foreach ($modules->pluck('category')->unique() as $category)
                 <button type="button" class="filter-btn" data-filter="{{ $category }}">{{ $category }}</button>
             @endforeach
@@ -274,7 +236,14 @@
                 <article class="module-card" data-category="{{ $module->category }}">
                     <div class="module-head">
                         <div class="module-icon">
-                            @include('partials.icon', ['type' => $module->icon, 'size' => '1.5rem', 'color' => '#6FD3E8'])
+                            @switch($module->icon)
+                                @case('academic') 🎓 @break
+                                @case('exams') 📊 @break
+                                @case('finance') 💳 @break
+                                @case('calendar') 📅 @break
+                                @case('library') 📚 @break
+                                @default 🛡️
+                            @endswitch
                         </div>
                         @if($module->badge)
                             <span class="module-badge">{{ $module->badge }}</span>
@@ -294,13 +263,13 @@
     </div>
 </section>
 
-<!-- SECTION 4: RBAC & NEPAL LOCALIZATION -->
-<section class="section section-alt" id="rbac">
+<!-- SECTION 5: 7-ROLE ACCESS & NEPAL CALENDAR -->
+<section class="section section-surface" id="rbac">
     <div class="container dn-reveal">
         <div class="section-header">
-            <span class="section-tag">Role-Based Access &amp; Nepal Engine</span>
-            <h2>One student record behind every register, receipt, and marksheet.</h2>
-            <p>Strict boundary isolation across 7 user roles—paired with native Bikram Sambat (BS/AD) calendars and Nepal’s 753 local governments.</p>
+            <span class="section-tag">Clear Responsibilities</span>
+            <h2>Everyone sees what they need—and nothing they shouldn’t.</h2>
+            <p>Teachers only see their assigned classes, parents only see their own children, and fee records stay strictly within the accounts desk.</p>
         </div>
 
         <div class="rbac-wrap">
@@ -308,7 +277,7 @@
                 <table class="rbac-table">
                     <thead>
                         <tr>
-                            <th>Feature Module</th>
+                            <th>School Area</th>
                             @foreach ($rbacMatrix['roles'] as $role)
                                 <th title="{{ $role['scope'] }}">{{ $role['label'] }}</th>
                             @endforeach
@@ -322,11 +291,11 @@
                                     @php $perm = $row[$role['key']] ?? 'none'; @endphp
                                     <td>
                                         @if ($perm === 'full')
-                                            <span class="perm-pill perm-full">Full</span>
+                                            <span class="perm-pill perm-full">Full Access</span>
                                         @elseif ($perm === 'read')
-                                            <span class="perm-pill perm-read">Read</span>
+                                            <span class="perm-pill perm-read">View Only</span>
                                         @else
-                                            <span class="perm-pill perm-none">—</span>
+                                            <span class="perm-pill perm-none">Private</span>
                                         @endif
                                     </td>
                                 @endforeach
@@ -339,67 +308,41 @@
 
         <div class="split-grid" id="architecture">
             <div class="panel-card">
-                <span class="section-tag">Nepal Localization Engine</span>
-                <h3 style="font-family:var(--font-display); font-size:1.55rem; margin:0 0 10px;">Dual BS/AD Calendar &amp; 753 Palikas</h3>
+                <span class="section-tag">Built for Nepal</span>
+                <h3 style="font-family:var(--font-display); font-size:1.5rem; margin:0 0 10px;">Bikram Sambat (BS) &amp; AD Dates Everywhere</h3>
                 <p style="color: var(--dn-ink-2); font-size: 0.92rem; margin-bottom: 14px;">
-                    Pre-seeded reference tables cover all <strong>7 Provinces</strong>, <strong>77 Districts</strong>, and <strong>753 Local Levels</strong> with Ward &amp; Tole granularity, bilingual English/Devanagari certificates, and Nepal IEMIS / SEE JSON export.
+                    Admissions, daily attendance, holiday calendars, and fee receipts show both <strong>Nepali (BS)</strong> and <strong>English (AD)</strong> dates—with all 7 Provinces, 77 Districts, and 753 Palikas built in.
                 </p>
                 <ul class="module-list">
-                    <li>Algorithmic BS ↔ AD converter across admissions &amp; exams</li>
-                    <li>NPR (Rs.) financial ledger &amp; dual-dated DomPDF receipts</li>
-                    <li>Installable offline PWA with VAPID Web Push alerts</li>
+                    <li>Nepali &amp; English datepicker across every form</li>
+                    <li>NPR (Rs.) fee ledgers &amp; printable PDF receipts</li>
+                    <li>Bilingual certificates &amp; Nepal IEMIS / SEE readiness</li>
                 </ul>
             </div>
 
-            <div class="terminal-card">
-                <div class="comment"># Fresh zero-demo school deployment via Artisan CLI</div>
-                <div class="cmd">$ git clone https://github.com/mohit282-cpu/SMS_Laravel.git</div>
-                <div class="cmd">$ composer install --no-dev --optimize-autoloader</div>
-                <div class="cmd">$ php artisan sms:install --force \</div>
-                <div>&nbsp;&nbsp;--school-name="Apex Model Secondary School" \</div>
-                <div>&nbsp;&nbsp;--school-address="Birendranagar-4, Surkhet" \</div>
-                <div>&nbsp;&nbsp;--session="2083/84 BS"</div>
-                <div class="comment" style="margin-top:10px;">✓ MySQL InnoDB verified • 753 Palikas seeded • Super Admin ready</div>
+            <div class="panel-card">
+                <span class="section-tag">Clean Onboarding</span>
+                <h3 style="font-family:var(--font-display); font-size:1.5rem; margin:0 0 10px;">Start Fresh With Zero Leftover Test Data</h3>
+                <p style="color: var(--dn-ink-2); font-size: 0.92rem; margin-bottom: 14px;">
+                    When your school goes live, you start with a completely clean system—your own school name, crest, active BS academic session, and administrator login, with zero sample students cluttering your registers.
+                </p>
+                <ul class="module-list">
+                    <li>Guided setup of classes, sections, and subjects</li>
+                    <li>Import existing student lists from spreadsheets</li>
+                    <li>Print smart ID cards &amp; exam admit cards in minutes</li>
+                </ul>
             </div>
         </div>
     </div>
 </section>
 
-<!-- SECTION 5: TESTIMONIALS (social proof) -->
-<section class="section section-surface" id="testimonials">
-    <div class="container dn-reveal">
-        <div class="section-header">
-            <span class="section-tag">School Leaders Trust SMS Academy</span>
-            <h2>What institutions say after switching.</h2>
-            <p>Real feedback from principals, coordinators, and IT leads across Nepal.</p>
-        </div>
-
-        <div class="testimonial-grid">
-            @foreach ($testimonials as $item)
-                <article class="testimonial-card dn-card">
-                    <div>
-                        @if($item->metric_badge)
-                            <span class="module-badge" style="margin-bottom: 14px; display: inline-block;">{{ $item->metric_badge }}</span>
-                        @endif
-                        <blockquote>“{{ $item->quote }}”</blockquote>
-                    </div>
-                    <div>
-                        <strong style="display:block; font-size:0.94rem;">{{ $item->author_name }}</strong>
-                        <span style="font-size:0.82rem; color: var(--dn-muted);">{{ $item->author_role }}, {{ $item->school_name }}</span>
-                    </div>
-                </article>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-<!-- SECTION 6: PRICING -->
+<!-- SECTION 6: PRICING / DEPLOYMENT -->
 <section class="section section-alt" id="pricing">
     <div class="container dn-reveal">
         <div class="section-header">
-            <span class="section-tag">Transparent Deployment</span>
-            <h2>Simple plans for every institution size.</h2>
-            <p>Deploy the MIT-licensed core on your own server, or choose managed cloud hosting with daily MySQL snapshots.</p>
+            <span class="section-tag">Flexible Plans</span>
+            <h2>Host it on your own school server, or let our team manage it for you.</h2>
+            <p>Choose the option that fits your school’s size and IT comfort level.</p>
         </div>
 
         <div class="pricing-toggle" role="group" aria-label="Billing period">
@@ -438,7 +381,7 @@
                             {{ $plan->cta_label }}
                         </a>
                     @else
-                        <a href="{{ route('landing.demo') }}?plan={{ urlencode($plan->name) }}" class="btn {{ $plan->is_popular ? 'btn-brand' : 'btn-outline' }} select-plan-btn" data-plan="{{ $plan->name }}" style="margin-top:auto;">
+                        <a href="#demo" class="btn {{ $plan->is_popular ? 'btn-brand' : 'btn-outline' }} select-plan-btn" data-plan="{{ $plan->name }}" style="margin-top:auto;">
                             {{ $plan->cta_label }}
                         </a>
                     @endif
@@ -448,13 +391,13 @@
     </div>
 </section>
 
-<!-- SECTION 6: FAQ -->
-<section class="dn-room section" id="faq">
+<!-- SECTION 7: FAQ -->
+<section class="dn-room dn-room-dark section" id="faq">
     <div class="container dn-reveal">
         <div class="section-header">
-            <span class="section-tag">Before The Demo</span>
-            <h2>The questions we get before the demo.</h2>
-            <p>Answered in full, on the page, rather than in a call you have to book to hear them.</p>
+            <span class="section-tag">Common Questions</span>
+            <h2>The questions schools usually ask before getting started.</h2>
+            <p>Clear, honest answers—no call required.</p>
         </div>
 
         <div class="faq-list">
@@ -471,30 +414,30 @@
     </div>
 </section>
 
-<!-- SECTION 7: BOTTOM CTA & LIVE DEMO REQUEST -->
+<!-- SECTION 8: DEMO REQUEST FORM -->
 <section class="section section-surface" id="demo">
     <div class="container demo-grid dn-reveal">
         <div>
-            <span class="section-tag">Live Sandbox</span>
+            <span class="section-tag">Guided Walkthrough</span>
             <h2 style="font-family:var(--font-display); font-size: clamp(2rem, 3.3vw, 2.75rem); margin: 0 0 14px; line-height:1.1;">
-                See it running on your institution.
+                See SMS Academy running with your own school’s timetable and fee structure.
             </h2>
             <p style="color: var(--dn-ink-2); margin-bottom: 24px;">
-                Thirty minutes on your own timetable, your own NPR fee structure, and your own BS/AD reporting. Every request is saved directly to MySQL.
+                Tell us a little about your school, and we’ll set up a calm 20-minute walkthrough showing admissions, BS/AD attendance, report cards, and fee receipts.
             </p>
             <ul class="module-list">
-                <li>Zero-demo clean setup via <code>php artisan sms:install</code></li>
-                <li>Guided walkthrough of CDC marksheets, receipts &amp; library</li>
-                <li>Migration check for existing Excel or legacy databases</li>
+                <li>Tailored to your classes, sections, and fee categories</li>
+                <li>Live preview of parent, teacher, and accountant portals</li>
+                <li>Help planning a smooth move from paper or Excel</li>
             </ul>
         </div>
 
         <div class="demo-form-card dn-card">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px;">
                 <h3 style="margin: 0; font-family:var(--font-display); font-size:1.45rem;">Let’s walk through it together</h3>
-                <span id="draft-status" style="font-size:0.76rem; color:var(--dn-muted); display:none;">Draft saved automatically</span>
+                <span id="draft-status" style="font-size:0.76rem; color:var(--dn-muted); display:none;">Saved just now</span>
             </div>
-            <p style="margin: 0 0 18px; font-size: 0.88rem; color: var(--dn-muted);">No sales pressure—we’ll prepare a friendly 20-minute walkthrough for your school.</p>
+            <p style="margin: 0 0 18px; font-size: 0.88rem; color: var(--dn-muted);">No sales pressure—we’ll prepare a friendly walkthrough for your team.</p>
 
             @if (session('demo_success'))
                 <div class="alert alert-success">{{ session('demo_success') }}</div>
@@ -510,11 +453,11 @@
                 @csrf
                 <div class="form-grid">
                     <div class="form-group">
-                        <label for="full_name">Full Name *</label>
+                        <label for="full_name">Your Name *</label>
                         <input type="text" id="full_name" name="full_name" class="form-control" required value="{{ old('full_name') }}" placeholder="e.g. Ramesh Adhikari">
                     </div>
                     <div class="form-group">
-                        <label for="email">Official Email *</label>
+                        <label for="email">School Email *</label>
                         <input type="email" id="email" name="email" class="form-control" required value="{{ old('email') }}" placeholder="principal@school.edu.np">
                     </div>
                     <div class="form-group">
@@ -545,7 +488,7 @@
                         </select>
                     </div>
                     <div class="form-group full">
-                        <label for="interested_plan">Deployment Plan</label>
+                        <label for="interested_plan">Preferred Plan</label>
                         <select id="interested_plan" name="interested_plan" class="form-control">
                             @foreach ($plans as $plan)
                                 <option value="{{ $plan->name }}" @if(old('interested_plan') === $plan->name || (request('plan') === $plan->name)) selected @endif>{{ $plan->name }}</option>
@@ -553,8 +496,8 @@
                         </select>
                     </div>
                     <div class="form-group full">
-                        <label for="message">Requirements / Notes</label>
-                        <textarea id="message" name="message" rows="3" class="form-control" placeholder="Tell us about your billing, grading, or data migration needs...">{{ old('message') }}</textarea>
+                        <label for="message">Anything specific you’d like to see?</label>
+                        <textarea id="message" name="message" rows="3" class="form-control" placeholder="e.g. Fee receipts, BS/AD attendance, or exam marksheets...">{{ old('message') }}</textarea>
                     </div>
                     <div class="form-group full">
                         <button type="submit" class="btn btn-brand btn-lg" style="width:100%;">Send it over →</button>
@@ -569,111 +512,71 @@
 @push('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    const roleData = {
-        super_admin: {
-            k1l: 'Active Students', k1v: '1,482',
-            k2l: 'Security & Audit', k2v: '0 Alerts',
-            rows: [
-                ['New admission auto-generates ADM_No & Parent login', 'Synced'],
-                ['Sensitive student & fee data never cached on shared PCs', 'Protected'],
-                ['Instant mobile alerts sent to parents without an app store', 'Delivered']
-            ]
-        },
-        accountant: {
-            k1l: 'Term Collection (BS)', k1v: 'NPR 42.8L',
-            k2l: 'Billing Protection', k2v: 'Zero Duplicates',
-            rows: [
-                ['Automatic lock prevents accidental double-charging', 'Safe'],
-                ['Dual-dated BS & AD PDF Receipt #RCP-2083', 'Issued'],
-                ['Partial Payments, Waivers & Staff Payroll', 'Balanced']
-            ]
-        },
-        teacher: {
-            k1l: 'Assigned Classes', k1v: 'Grade 8A, 9B',
-            k2l: 'Marksheet Status', k2v: 'CDC 4.0 GPA',
-            rows: [
-                ['Daily BS/AD Classroom Roll Call', 'Marked'],
-                ['Batch Spreadsheet Mark Entry', 'Moderated'],
-                ['Homework, Quizzes & Study Materials', 'Published']
-            ]
-        },
-        parent: {
-            k1l: 'Linked Children', k1v: '2 Students',
-            k2l: 'Mobile PWA Alerts', k2v: 'Subscribed',
-            rows: [
-                ['Term Exam Marksheet (Scratch PIN)', 'Unlocked'],
-                ['Monthly Fee Invoice & PDF Receipt', 'Paid'],
-                ['Bus Route #04 & Daily Attendance', 'On Time']
-            ]
-        }
-    };
-
     const tourData = {
         admissions: {
-            title: 'Admissions & Student Profiles',
-            badge: 'Admin & Office',
-            desc: 'Replace paper admission registers with a searchable student directory. Every student gets an automatic admission number, dual Bikram Sambat / AD birth date, Palika address, and linked parent portal account.',
+            title: 'Admissions & Student Records',
+            badge: 'Front Office & Admin',
+            desc: 'Keep every student’s admission number, photo, BS/AD birthday, Palika address, and parent contact in one organized place—with siblings automatically linked to a single parent account.',
             points: [
-                '✓ Auto-generated ADM_No & photo profiles',
-                '✓ Multiple siblings linked to one parent login',
-                '✓ Online entrance exam result lookup',
-                '✓ One-click end-of-year class promotion'
-            ]
+                '✓ Automatic admission numbers (ADM_No)',
+                '✓ Siblings linked under one parent login',
+                '✓ Bulk class promotion at year-end',
+                '✓ Graduated alumni archive'
+            ],
+            desktop: @json(asset('screenshots/desktop-admissions.webp')),
+            mobile: @json(asset('screenshots/mobile-dashboard.webp'))
         },
-        academics: {
-            title: 'Attendance, Timetable & E-Learning',
-            badge: 'Teachers & Students',
-            desc: 'Take daily student and staff attendance in seconds, build conflict-free weekly timetables, and run online classes, homework submissions, and interactive quizzes.',
+        attendance: {
+            title: 'Daily Attendance (BS & AD)',
+            badge: 'Teachers & Staff',
+            desc: 'Take classroom attendance in a few taps on a tablet, phone, or computer. Track Present, Absent, Late, or Excused status and generate monthly registers for report cards.',
             points: [
-                '✓ Rapid classroom roll call (Present/Absent/Late)',
-                '✓ Automated weekly class & exam timetables',
-                '✓ Homework, daily diary & lesson plans',
-                '✓ Online quizzes & class-isolated study notes'
-            ]
+                '✓ One-tap classroom roll call',
+                '✓ Nepali (BS) & English (AD) dates synced',
+                '✓ Staff & teacher daily check-in logs',
+                '✓ Printable monthly attendance registers'
+            ],
+            desktop: @json(asset('screenshots/desktop-attendance.webp')),
+            mobile: @json(asset('screenshots/mobile-attendance.webp'))
         },
         exams: {
             title: 'Exams, CDC Grading & Marksheets',
             badge: 'Academic Office',
-            desc: 'Configure 1st CA, Mid-Term, 2nd CA, and Final exams with Nepal CDC letter grading or 4.0 GPA. Moderate class-wide broadsheets and print watermarked PDF marksheets.',
+            desc: 'Run continuous assessments and final exams with Nepal CDC letter grading or 4.0 GPA. Teachers enter marks in a fast grid, and parents unlock report cards with a Scratch PIN.',
             points: [
-                '✓ Spreadsheet-speed batch mark entry',
+                '✓ Fast spreadsheet-style mark entry',
                 '✓ Nepal CDC letter grades (A+ to E) & GPA',
-                '✓ Class-wide broadsheet tabulation reports',
-                '✓ Marksheet Scratch-Card PIN verification'
-            ]
+                '✓ Class-wide broadsheet tabulation',
+                '✓ Watermarked PDF marksheets & PINs'
+            ],
+            desktop: @json(asset('screenshots/desktop-exams.webp')),
+            mobile: @json(asset('screenshots/mobile-exams.webp'))
         },
-        finance: {
-            title: 'Fee Billing, Accounting & Payroll',
+        billing: {
+            title: 'Fee Counter & Payment Receipts',
             badge: 'Accountant Desk',
-            desc: 'Create class-wise fee structures, generate monthly or term invoices in NPR, accept partial payments safely without double-billing, and manage staff payroll.',
+            desc: 'Set up class-wise tuition, bus, and hostel fees in NPR, record partial payments or scholarship waivers safely without duplicate entries, and print dual-dated PDF receipts.',
             points: [
-                '✓ Row-locked transactions stop double-billing',
-                '✓ Partial payments & scholarship concessions',
+                '✓ Duplicate-safe payment recording',
+                '✓ Partial payments & fee concessions',
                 '✓ Instant dual-dated (BS/AD) PDF receipts',
-                '✓ Staff salary payroll & printable payslips'
-            ]
+                '✓ Staff salary payroll & payslips'
+            ],
+            desktop: @json(asset('screenshots/desktop-billing.webp')),
+            mobile: @json(asset('screenshots/mobile-billing.webp'))
         },
-        campus: {
-            title: 'Library, Transport, Hostel & Visitors',
-            badge: 'Campus Operations',
-            desc: 'Run your physical campus from the same system: issue ISBN library books with automatic overdue fines, track school bus routes, allocate hostel beds, and log gate visitors.',
+        library: {
+            title: 'Library Catalog & Book Loans',
+            badge: 'Librarian Desk',
+            desc: 'Catalog every book by ISBN and shelf location, let students and teachers request books online, issue and return copies cleanly, and calculate daily overdue fines automatically.',
             points: [
-                '✓ ISBN book catalog & online reservations',
-                '✓ Automatic daily overdue library fines',
-                '✓ Bus route assignment & transport attendance',
-                '✓ Hostel rooms, canteen logs & visitor passes'
-            ]
-        },
-        pwa: {
-            title: 'Parent App (PWA), Notices & IEMIS',
-            badge: 'Mobile & Compliance',
-            desc: 'Install SMS Academy directly on Android, iOS, or Desktop—no app store needed. Send targeted push notifications, run parent surveys, and export Nepal IEMIS & SEE data.',
-            points: [
-                '✓ Installable offline-ready Progressive Web App',
-                '✓ Instant Web Push alerts to parents & staff',
-                '✓ Role-targeted notice board & BS/AD calendar',
-                '✓ Nepal IEMIS profile & SEE candidate export'
-            ]
+                '✓ Searchable ISBN book catalog',
+                '✓ Online book reservation requests',
+                '✓ Issue, renewal & return tracking',
+                '✓ Automatic daily overdue fines'
+            ],
+            desktop: @json(asset('screenshots/desktop-library.webp')),
+            mobile: @json(asset('screenshots/mobile-library.webp'))
         }
     };
 
@@ -686,21 +589,8 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('tour-badge').textContent = t.badge;
             document.getElementById('tour-desc').textContent = t.desc;
             document.getElementById('tour-points').innerHTML = t.points.map(p => `<li>${p}</li>`).join('');
-        });
-    });
-
-    document.querySelectorAll('.preview-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('.preview-tab').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const d = roleData[btn.dataset.role];
-            document.getElementById('kpi-1-label').textContent = d.k1l;
-            document.getElementById('kpi-1-val').textContent = d.k1v;
-            document.getElementById('kpi-2-label').textContent = d.k2l;
-            document.getElementById('kpi-2-val').textContent = d.k2v;
-            document.getElementById('preview-rows').innerHTML = d.rows.map(([label, badge]) =>
-                `<div class="preview-row"><span>${label}</span><span class="preview-badge">${badge}</span></div>`
-            ).join('');
+            document.getElementById('tour-desktop-img').src = t.desktop;
+            document.getElementById('tour-mobile-img').src = t.mobile;
         });
     });
 
@@ -748,7 +638,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const DRAFT_KEY = 'sms_academy_demo_draft';
 
     if (demoForm) {
-        // Forgiving UX: Restore saved draft so visitors never lose their work
         try {
             const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
             Object.entries(saved).forEach(([name, val]) => {
@@ -812,7 +701,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-    // Google Antigravity Interactive Zero-Gravity Particle Canvas
+
+    // Zero-Gravity Warm Particle Canvas
     const canvas = document.getElementById('agy-particles-canvas');
     const hero = document.getElementById('agy-hero');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -826,15 +716,15 @@ document.addEventListener('DOMContentLoaded', () => {
             const rect = hero.getBoundingClientRect();
             w = canvas.width = rect.width;
             h = canvas.height = rect.height;
-            const count = Math.min(64, Math.max(28, Math.floor((w * h) / 18000)));
+            const count = Math.min(54, Math.max(24, Math.floor((w * h) / 20000)));
             particles = Array.from({ length: count }, () => ({
                 x: Math.random() * w,
                 y: Math.random() * h,
-                vx: (Math.random() - 0.5) * 0.35,
-                vy: -(0.18 + Math.random() * 0.42),
-                r: 1.4 + Math.random() * 2.2,
+                vx: (Math.random() - 0.5) * 0.3,
+                vy: -(0.15 + Math.random() * 0.35),
+                r: 1.4 + Math.random() * 2.1,
                 color: palette[Math.floor(Math.random() * palette.length)],
-                alpha: 0.25 + Math.random() * 0.55
+                alpha: 0.22 + Math.random() * 0.45
             }));
         };
 
@@ -856,8 +746,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 const dist = Math.hypot(dx, dy);
                 if (dist < 130 && dist > 0) {
                     const force = (130 - dist) / 130;
-                    p.x += (dx / dist) * force * 2.2;
-                    p.y += (dy / dist) * force * 2.2;
+                    p.x += (dx / dist) * force * 2.0;
+                    p.y += (dy / dist) * force * 2.0;
                 }
                 p.x += p.vx;
                 p.y += p.vy;
@@ -874,8 +764,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 for (let j = i + 1; j < particles.length; j++) {
                     const q = particles[j];
                     const d = Math.hypot(p.x - q.x, p.y - q.y);
-                    if (d < 105) {
-                        ctx.globalAlpha = (1 - d / 105) * 0.14;
+                    if (d < 100) {
+                        ctx.globalAlpha = (1 - d / 100) * 0.12;
                         ctx.strokeStyle = '#D45D3B';
                         ctx.lineWidth = 0.8;
                         ctx.beginPath();
@@ -890,7 +780,7 @@ document.addEventListener('DOMContentLoaded', () => {
         requestAnimationFrame(tick);
     }
 
-    // Scroll Reveal Observer (Digital Nepal smooth entrance)
+    // Scroll Reveal Observer
     const reveals = document.querySelectorAll('.dn-reveal');
     if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {

@@ -20,10 +20,10 @@
 <header class="navbar">
     <div class="container navbar-inner">
         <a href="{{ route('landing.home') }}" class="brand">
-            <span class="brand-mark">SMS</span>
+            <span class="brand-mark">S</span>
             <span>
                 SMS Academy
-                <span class="brand-sub">PHP • Laravel • MySQL</span>
+                <span class="brand-sub">School Management Software</span>
             </span>
         </a>
 
@@ -54,7 +54,7 @@
                     <span>SMS Academy</span>
                 </div>
                 <p style="margin: 0; font-size: 0.86rem;">
-                    Admissions, teaching, and administration on one PHP, Laravel, and MySQL platform.
+                    Admissions, daily attendance, fee billing, marksheets, and parent updates connected in one place.
                 </p>
             </div>
 
@@ -90,8 +90,8 @@
         </div>
 
         <div class="footer-bottom">
-            <span>&copy; {{ date('Y') }} SMS Academy &bull; PHP, Laravel &amp; MySQL 8.0</span>
-            <span>Dual BS/AD Engine &bull; Made for Nepali Institutions</span>
+            <span>&copy; {{ date('Y') }} SMS Academy</span>
+            <span>Built for Nepali Schools &amp; Colleges &bull; Bikram Sambat (BS) &amp; AD Ready</span>
         </div>
     </div>
 </footer>
